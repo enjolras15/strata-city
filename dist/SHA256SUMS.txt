@@ -1,0 +1,1 @@
+ff02ad6849375bbd4e669bf683d0862f09f508d66bed8cb90b2bfc7abc926bf9  strata-city-1.2.0.jar

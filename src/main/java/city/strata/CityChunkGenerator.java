@@ -1,0 +1,177 @@
+package city.strata;
+
+import com.mojang.serialization.Codec;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executor;
+import net.minecraft.block.BlockState;
+import net.minecraft.block.Blocks;
+import net.minecraft.block.FluidBlock;
+import net.minecraft.block.LadderBlock;
+import net.minecraft.block.StairsBlock;
+import net.minecraft.registry.DynamicRegistryManager;
+import net.minecraft.registry.Registries;
+import net.minecraft.structure.StructureTemplateManager;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Direction;
+import net.minecraft.world.ChunkRegion;
+import net.minecraft.world.HeightLimitView;
+import net.minecraft.world.Heightmap;
+import net.minecraft.world.StructureWorldAccess;
+import net.minecraft.world.biome.source.BiomeAccess;
+import net.minecraft.world.biome.source.BiomeSource;
+import net.minecraft.world.chunk.Chunk;
+import net.minecraft.world.gen.GenerationStep;
+import net.minecraft.world.gen.StructureAccessor;
+import net.minecraft.world.gen.chunk.Blender;
+import net.minecraft.world.gen.chunk.ChunkGenerator;
+import net.minecraft.world.gen.chunk.VerticalBlockSample;
+import net.minecraft.world.gen.chunk.placement.StructurePlacementCalculator;
+import net.minecraft.world.gen.noise.NoiseConfig;
+
+public final class CityChunkGenerator extends ChunkGenerator {
+    private static final int BOTTOM = -64;
+
+    // The codec ID is saved in level.dat. Bind each ID to its original sampler and height.
+    public enum Layout {
+        LEGACY("strata", 384, city.strata.legacy.City::column),
+        TERRACES("terraces", 640, city.strata.terraces.City::column),
+        DEEP_CITY("deep_city", 1600, City::column);
+
+        public final Identifier id;
+        public final Codec<CityChunkGenerator> codec;
+        private final int height;
+        private final ColumnSampler sampler;
+
+        Layout(String path, int height, ColumnSampler sampler) {
+            this.id = new Identifier("stratacity", path);
+            this.height = height;
+            this.sampler = sampler;
+            this.codec = BiomeSource.CODEC.fieldOf("biome_source")
+                .xmap(source -> new CityChunkGenerator(source, this), ChunkGenerator::getBiomeSource).codec();
+        }
+    }
+
+    @FunctionalInterface
+    private interface ColumnSampler {
+        void sample(long seed, int x, int z, Material[] column);
+    }
+
+    private static final class Palette {
+        static final BlockState[] STATES = createPalette();
+    }
+
+    private final Layout layout;
+
+    private CityChunkGenerator(BiomeSource biomeSource, Layout layout) {
+        super(biomeSource);
+        this.layout = layout;
+    }
+
+    public static boolean hasCityAtmosphere(Identifier dimensionType) {
+        return Layout.TERRACES.id.equals(dimensionType) || Layout.DEEP_CITY.id.equals(dimensionType);
+    }
+
+    private static BlockState[] createPalette() {
+        Material[] materials = Material.values();
+        BlockState[] states = new BlockState[materials.length];
+        for (Material material : materials) {
+            if (material == Material.LADDER_SOUTH) {
+                states[material.ordinal()] = Blocks.LADDER.getDefaultState().with(LadderBlock.FACING, Direction.SOUTH);
+            } else if (material == Material.FALLING_WATER) {
+                states[material.ordinal()] = Blocks.WATER.getDefaultState().with(FluidBlock.LEVEL, 8);
+            } else if (material == Material.STONE_BRICK_STAIRS_SOUTH) {
+                states[material.ordinal()] = Blocks.STONE_BRICK_STAIRS.getDefaultState().with(StairsBlock.FACING, Direction.SOUTH);
+            } else {
+                Identifier name = new Identifier("minecraft", material.name().toLowerCase(Locale.ROOT));
+                states[material.ordinal()] = Registries.BLOCK.getOrEmpty(name).orElseThrow(
+                    () -> new IllegalStateException("Unknown city block: " + name)).getDefaultState();
+            }
+        }
+        return states;
+    }
+
+    private static long layoutSeed(NoiseConfig config) {
+        return config.getOrCreateRandomDeriver(Layout.LEGACY.id).split(0, 0, 0).nextLong();
+    }
+
+    private void sample(Material[] column, long seed, int x, int z) {
+        Arrays.fill(column, Material.AIR);
+        layout.sampler.sample(seed, x, z, column);
+    }
+
+    @Override
+    public CompletableFuture<Chunk> populateNoise(Executor executor, Blender blender, NoiseConfig config,
+                                                  StructureAccessor structures, Chunk chunk) {
+        long seed = layoutSeed(config);
+        return CompletableFuture.supplyAsync(() -> {
+            Material[] column = new Material[layout.height];
+            BlockPos.Mutable pos = new BlockPos.Mutable();
+            Heightmap surface = chunk.getHeightmap(Heightmap.Type.WORLD_SURFACE_WG);
+            Heightmap floor = chunk.getHeightmap(Heightmap.Type.OCEAN_FLOOR_WG);
+            for (int z = 0; z < 16; z++) {
+                int worldZ = chunk.getPos().getStartZ() + z;
+                for (int x = 0; x < 16; x++) {
+                    int worldX = chunk.getPos().getStartX() + x;
+                    sample(column, seed, worldX, worldZ);
+                    // Each heightmap only needs its highest matching block.
+                    boolean foundSurface = false;
+                    boolean foundFloor = false;
+                    for (int i = layout.height - 1; i >= 0; i--) {
+                        if (column[i] == Material.AIR) continue;
+                        int y = BOTTOM + i;
+                        BlockState state = Palette.STATES[column[i].ordinal()];
+                        chunk.setBlockState(pos.set(worldX, y, worldZ), state, false);
+                        if (column[i] == Material.IRON_BARS) chunk.markBlockForPostProcessing(pos);
+                        if (!foundSurface) {
+                            surface.trackUpdate(x, y, z, state);
+                            foundSurface = true;
+                        }
+                        if (!foundFloor && Heightmap.Type.OCEAN_FLOOR_WG.getBlockPredicate().test(state)) {
+                            floor.trackUpdate(x, y, z, state);
+                            foundFloor = true;
+                        }
+                    }
+                }
+            }
+            return chunk;
+        }, executor);
+    }
+
+    @Override
+    public int getHeight(int x, int z, Heightmap.Type type, HeightLimitView world, NoiseConfig config) {
+        Material[] column = new Material[layout.height];
+        sample(column, layoutSeed(config), x, z);
+        for (int y = Math.min(BOTTOM + layout.height, world.getTopY()) - 1; y >= Math.max(BOTTOM, world.getBottomY()); y--) {
+            if (type.getBlockPredicate().test(Palette.STATES[column[y - BOTTOM].ordinal()])) return y + 1;
+        }
+        return world.getBottomY();
+    }
+
+    @Override
+    public VerticalBlockSample getColumnSample(int x, int z, HeightLimitView world, NoiseConfig config) {
+        Material[] column = new Material[layout.height];
+        sample(column, layoutSeed(config), x, z);
+        BlockState[] states = new BlockState[layout.height];
+        for (int i = 0; i < layout.height; i++) states[i] = Palette.STATES[column[i].ordinal()];
+        return new VerticalBlockSample(BOTTOM, states);
+    }
+
+    @Override protected Codec<? extends ChunkGenerator> getCodec() { return layout.codec; }
+    @Override public int getMinimumY() { return BOTTOM; }
+    @Override public int getWorldHeight() { return layout.height; }
+    @Override public int getSeaLevel() { return 2; }
+
+    // The city layout supplies its own surface, structures and decoration.
+    @Override public void buildSurface(ChunkRegion region, StructureAccessor structures, NoiseConfig config, Chunk chunk) {}
+    @Override public void carve(ChunkRegion region, long seed, NoiseConfig config, BiomeAccess biomes,
+                                StructureAccessor structures, Chunk chunk, GenerationStep.Carver step) {}
+    @Override public void generateFeatures(StructureWorldAccess world, Chunk chunk, StructureAccessor structures) {}
+    @Override public void setStructureStarts(DynamicRegistryManager registries, StructurePlacementCalculator placement,
+                                             StructureAccessor structures, Chunk chunk, StructureTemplateManager templates) {}
+    @Override public void populateEntities(ChunkRegion region) {}
+    @Override public void getDebugHudText(List<String> lines, NoiseConfig config, BlockPos pos) {}
+}
