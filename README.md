@@ -1,50 +1,50 @@
-# 階層都市 · Strata City 1.2.0
+# Strata City 1.2.0
 
-Minecraft Java Edition 1.20.1 の Fabric 用ワールド生成Modです。海岸と巨大な柱の上に、内部に入れる基盤が九層続きます。欠けた床の縁から奥の部屋を見通し、太い配管の中を歩き、破口の梯子から管の上へ出られます。海岸線、区画の外形や損傷、設備の配置にはワールドのシードによる違いがあります。
+A world-generation mod for Minecraft Java Edition 1.20.1 using Fabric. Nine layers of hollow foundations rise above a coastline and enormous supporting columns. Look through broken floor edges into rooms, walk inside large pipes, and climb through breaches to reach their upper surfaces. The world seed changes coastlines, district outlines, damage, and equipment placement.
 
-## 新しい都市を開く
+## Create a new city
 
-1. Minecraft Java Edition **1.20.1** 用の Fabric プロファイルを作ります。開発に使用した Fabric Loader は **0.16.14** です。[Fabric公式インストーラー](https://fabricmc.net/use/installer/)
-2. そのプロファイルのゲームディレクトリの `mods` フォルダーに **`strata-city-1.2.0.jar`** を置きます。旧版を利用中の場合は、Strata City のJARを新版に入れ替えます。
-3. Fabric で起動し、**シングルプレイ → ワールド新規作成 → ワールド → ワールドタイプ「階層都市」** を選びます。英語表示は **Strata City** です。任意のシードでワールドを作成します。
+1. Set up a Fabric profile for Minecraft Java Edition **1.20.1**. Development used Fabric Loader **0.16.14**. [Official Fabric installer](https://fabricmc.net/use/installer/)
+2. Place **`strata-city-1.2.0.jar`** in the `mods` folder of that profile's game directory. If you use an earlier version, replace its Strata City JAR with the new one.
+3. Launch Fabric and select **Singleplayer → Create New World → World → World Type: Strata City**. In Japanese, the world type is **階層都市**. Create a world with any seed.
 
-1.0・1.1で作成した階層都市は、保存時の生成方式と高さで読み込み、未探索のチャンクにもその版の地形が続きます。九層を探索するには1.2.0で新しいワールドを作ります。
+Cities created with versions 1.0 and 1.1 load with their original generation rules and world heights. Unexplored chunks also use that version's terrain. Create a new world with 1.2.0 to explore the nine-layer city.
 
-## 昇降塔から各層へ
+## Reach each layer from the access tower
 
-原点の塔は **X=0、Z=0**。開始位置が塔の屋上になる場合もあり、その場合は中央の梯子から下の層へ降りられます。地上の海岸から向かうと、塔の南側（Zが増える側）に入口があります。中央の梯子は地上から屋上へ通じ、各層には基盤の内部と上面の二つの出口があります。同じ構造の塔がX・Zの各方向に256ブロック間隔で並びます。
+The tower at the origin is at **X=0, Z=0**. You may start on its roof. If so, descend the central ladder to reach the lower layers. From the coastline, approach the entrance on the tower's south side, toward increasing Z. The central ladder runs from ground level to the roof, with two exits per layer, one inside the foundation and one on its upper surface. Towers repeat every 256 blocks along both X and Z.
 
-表のYは**塔の踊り場の床ブロック**です。F3のプレイヤーの足元座標は床より1大きくなります。地上入口前の床はY=8、最上部の塔の屋上はY=1401です。
+The Y values below identify the **floor blocks of the tower landings**. Your feet coordinate in the F3 display is one block higher. The floor in front of the ground-level entrance is at Y=8, and the uppermost tower roof is at Y=1401.
 
-| 下から数えた層 | 基盤内の床Y | 上面の床Y | 塔の東の設備 |
+| Layer, from bottom | Interior floor Y | Upper surface Y | Equipment east of the tower |
 | --- | ---: | ---: | --- |
-| 1 | 88 | 112 | 排水用の開渠と吐出口 |
-| 2 | 248 | 272 | 放熱板が列をなす熱交換器 |
-| 3 | 408 | 432 | 吊り鎖の残る荷役架台 |
-| 4 | 568 | 592 | 高さの異なる円筒貯水槽 |
-| 5 | 728 | 752 | 通風口と格子状のルーバー |
-| 6 | 888 | 912 | 碍子を思わせる積層部材のある変電設備 |
-| 7 | 1048 | 1072 | 高さを変えながら交差する配管 |
-| 8 | 1208 | 1232 | 表示器と操作卓の列 |
-| 9 | 1368 | 1392 | 雪の積もる点検口 |
+| 1 | 88 | 112 | Open drainage channel and discharge outlets |
+| 2 | 248 | 272 | Heat exchangers with rows of cooling fins |
+| 3 | 408 | 432 | Cargo-handling frames with hanging chains |
+| 4 | 568 | 592 | Cylindrical water tanks of varying heights |
+| 5 | 728 | 752 | Ventilation openings and gridded louvers |
+| 6 | 888 | 912 | Substation equipment with stacked, insulator-like components |
+| 7 | 1048 | 1072 | Pipes crossing at different heights |
+| 8 | 1208 | 1232 | Rows of displays and control consoles |
+| 9 | 1368 | 1392 | Snow-covered inspection hatches |
 
-第1話でチトとユーリがいた場所に相当する高さを、このModでは第7層に置いています。その下の六層の数と用途は、本編の配管・水設備・保守通路などを手掛かりにした独自の設計です。
+In this mod, layer 7 represents the elevation of Chito and Yuuri's location in episode 1 of *Girls' Last Tour*. The number and purposes of the six layers below it are original design choices informed by the series' pipes, water infrastructure, and maintenance passages.
 
-## 幹管と居室を一周する
+## Walk the pipe and crew-room loop
 
-次の座標は原点の塔を使う場合の **(X, Z)** です。他の塔ではその塔の中心座標を足します。初めてなら第1層の基盤内（床Y=88）で試せます。表面の街路まで登ると一つ上の出口に出ます。
+These **(X, Z)** coordinates refer to the tower at the origin. For another tower, add its center coordinates. Start inside the first layer's foundation, where the floor is at Y=88. Climbing to the surface street takes you to the higher exit of the same layer.
 
-1. 基盤内の踊り場で梯子を降り、南扉を抜けて **(0, 20)** へ。東に進んで **(27, 20)** で北へ折れ、**(27, 0)** から再び東へ向かうと **(30, 0)** が保守区画の入口です。
-2. 正面の大口径管に西の口から入ります。管内の床は基盤内の床より2ブロック高く、第1層ではY=90です。そのまま東の **(70, 0)** まで進み、外殻の割れ目に沿った梯子を上がります。
-3. 管頂から南の渡りを進み、**Z=11** で西へ折れると居室の屋根を兼ねた保守歩廊です。歩廊の床は第1層でY=99。**(42, 11)** の梯子を下りると、窓と作業台のある居室に入れます。
-4. **(39, 11)** の西の戸口から出て、管の西口を回れば入口へ戻れます。北側の設備は層によって変わるため、同じ歩廊から違う景色を見下ろせます。
+1. Leave the central ladder at the interior landing, pass through the south door, and reach **(0, 20)**. Head east to **(27, 20)**, turn north to **(27, 0)**, then head east again. **(30, 0)** is the maintenance district entrance.
+2. Enter the large pipe through its western mouth. The pipe's interior floor is two blocks above the foundation's interior floor, at Y=90 on layer 1. Continue east to **(70, 0)** and climb the ladder at the breach in its shell.
+3. From the top of the pipe, cross south and turn west at **Z=11** onto a maintenance walkway that doubles as the crew room's roof. Its floor is at Y=99 on layer 1. Descend the ladder at **(42, 11)** to enter the room with windows and work surfaces.
+4. Leave through the western doorway at **(39, 11)** and go around the pipe's western mouth to return to the entrance. Equipment on the north side varies by layer, giving each walkway a different view.
 
-## 高度と専用サーバー
+## World height and dedicated servers
 
-九層都市のオーバーワールドは **Y=−64〜1535**、高さ1600ブロックです。地上には海・砂浜・砂利の陸地が残ります。村や要塞の生成は行わず、ネザーとエンドには通常の生成方式を使います。
+The nine-layer city's Overworld spans **Y=−64 to 1535**, a height of 1,600 blocks. Seas, sandy shores, and gravel terrain remain at ground level. Villages and strongholds do not generate. The Nether and the End use their normal generation settings.
 
-専用サーバーには Minecraft 1.20.1 用の Fabric サーバーと同じJARを用意し、新規ワールドの `server.properties` に `level-type=stratacity:strata` を指定します。
+For a dedicated server, install the same JAR on a Fabric server for Minecraft 1.20.1. Set `level-type=stratacity:strata` in `server.properties` before creating a new world.
 
-## ソースからビルドする
+## Build from source
 
-JDK 17を用意し、Windowsでは `gradlew.bat build`、macOS・Linuxでは `sh gradlew build` を実行します。成果物は `build/libs/strata-city-1.2.0.jar` です。
+Use JDK 17. Run `gradlew.bat build` on Windows or `sh gradlew build` on macOS and Linux. The output is `build/libs/strata-city-1.2.0.jar`.
