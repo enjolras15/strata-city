@@ -39,7 +39,10 @@ public final class CityChunkGenerator extends ChunkGenerator {
     public enum Layout {
         LEGACY("strata", 384, city.strata.legacy.City::column),
         TERRACES("terraces", 640, city.strata.terraces.City::column),
-        DEEP_CITY("deep_city", 1600, City::column);
+        DEEP_CITY("deep_city", 1600, City::column),
+        DRAWER_COURT("drawer_court", 1600, (seed, x, z, out) -> City.column(seed, x, z, out, true, true)),
+        DRAWER_COURT_INTACT("drawer_court_intact", 1600, (seed, x, z, out) -> City.column(seed, x, z, out, true, false)),
+        DRAWER_COURT_PLAIN("drawer_court_plain", 1600, (seed, x, z, out) -> City.column(seed, x, z, out, false, true));
 
         public final Identifier id;
         public final Codec<CityChunkGenerator> codec;
@@ -79,7 +82,10 @@ public final class CityChunkGenerator extends ChunkGenerator {
         Material[] materials = Material.values();
         BlockState[] states = new BlockState[materials.length];
         for (Material material : materials) {
-            if (material == Material.LADDER_SOUTH) {
+            if (material == Material.DRAWER_CLOSED || material == Material.DRAWER_OPENABLE) {
+                states[material.ordinal()] = DrawerBlocks.PANEL.getDefaultState()
+                    .with(DrawerPanelBlock.MOVABLE, material == Material.DRAWER_OPENABLE);
+            } else if (material == Material.LADDER_SOUTH) {
                 states[material.ordinal()] = Blocks.LADDER.getDefaultState().with(LadderBlock.FACING, Direction.SOUTH);
             } else if (material == Material.FALLING_WATER) {
                 states[material.ordinal()] = Blocks.WATER.getDefaultState().with(FluidBlock.LEVEL, 8);

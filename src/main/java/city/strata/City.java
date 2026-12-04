@@ -15,6 +15,16 @@ public final class City {
 
     /** Samples a world column into a 1600-element, air-filled array starting at Y=-64. */
     public static void column(long seed, int x, int z, Material[] out) {
+        column(seed, x, z, out, false, false, false);
+    }
+
+    /** Trial variant for the new world preset; other generators retain the release layout. */
+    public static void column(long seed, int x, int z, Material[] out, boolean walls, boolean broken) {
+        column(seed, x, z, out, true, walls, broken);
+    }
+
+    private static void column(long seed, int x, int z, Material[] out,
+                               boolean trial, boolean walls, boolean broken) {
         int dx = (x + 128 & 255) - 128, dz = (z + 128 & 255) - 128;
         int cx = x - dx, cz = z - dz;
         District district = LAST_DISTRICT.get();
@@ -69,6 +79,7 @@ public final class City {
             }
         }
         shaft(out, dx, dz, ground);
+        if (trial && district.court != null) district.court.draw(out, dx, dz, walls, broken);
     }
 
     private static double clamp(double x) {
@@ -262,6 +273,7 @@ public final class City {
         final Pier[] piers = new Pier[4];
         final GalleryFrame[] frames = new GalleryFrame[DECKS.length - 1];
         final long worksSeed;
+        final DrawerCourt court;
 
         District(long seed, int x, int z) {
             this.seed = seed;
@@ -271,6 +283,18 @@ public final class City {
             for (int i = 0; i < shelves.length; i++) shelves[i] = new Shelf(seed, x, z, i);
             for (int i = 0; i < piers.length; i++) piers[i] = new Pier(this, i);
             for (int i = 0; i < frames.length; i++) frames[i] = new GalleryFrame(hash(seed + 127L * i, x, z));
+            // Only the origin trial district shares both the central freight gallery and eastern works.
+            if (x == 0 && z == 0) {
+                Pier pier = piers[3];
+                Shelf shelf = shelves[6];
+                int lane = DrawerCourt.lane(pier.z - pier.radius - 20);
+                double wear = terrainNoise(shelf.seed, 80, lane, 32);
+                boolean connected = shelf.margin(80, lane, wear) >= 0;
+                court = new DrawerCourt(DECKS[6] - SHAFT_FLOOR_DEPTH, pier.x, pier.z,
+                        pier.radius, pier.head[6] && connected);
+            } else {
+                court = null;
+            }
         }
 
         int depth(int level, int dx, int dz, int margin, double apron, double weather) {

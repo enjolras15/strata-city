@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "stratacity:strata"
+    "stratacity:strata",
+    "stratacity:drawer_court",
+    "stratacity:drawer_court_intact",
+    "stratacity:drawer_court_plain"
   ]
 }

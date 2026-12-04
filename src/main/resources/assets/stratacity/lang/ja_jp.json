@@ -1,3 +1,7 @@
 {
-  "generator.stratacity.strata": "階層都市"
+  "generator.stratacity.strata": "階層都市",
+  "generator.stratacity.drawer_court": "引き出し壁・破断あり",
+  "generator.stratacity.drawer_court_intact": "引き出し壁・破断なし",
+  "generator.stratacity.drawer_court_plain": "荷受け床・破断あり",
+  "block.stratacity.drawer_panel": "引き出し壁"
 }

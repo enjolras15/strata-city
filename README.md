@@ -1,14 +1,28 @@
-# Strata City 1.2.0
+# Strata City 1.3.0-alpha.1
 
 A world-generation mod for Minecraft Java Edition 1.20.1 using Fabric. Nine layers of hollow foundations rise above a coastline and enormous supporting columns. Look through broken floor edges into rooms, walk inside large pipes, and climb through breaches to reach their upper surfaces. The world seed changes coastlines, district outlines, damage, and equipment placement.
 
 ## Create a new city
 
 1. Set up a Fabric profile for Minecraft Java Edition **1.20.1**. Development used Fabric Loader **0.16.14**. [Official Fabric installer](https://fabricmc.net/use/installer/)
-2. Place **`strata-city-1.2.0.jar`** in the `mods` folder of that profile's game directory. If you use an earlier version, replace its Strata City JAR with the new one.
+2. Place **`strata-city-1.3.0-alpha.1.jar`** in the `mods` folder of that profile's game directory. If you use an earlier version, replace its Strata City JAR with the new one.
 3. Launch Fabric and select **Singleplayer → Create New World → World → World Type: Strata City**. In Japanese, the world type is **階層都市**. Create a world with any seed.
 
-Cities created with versions 1.0 and 1.1 load with their original generation rules and world heights. Unexplored chunks also use that version's terrain. Create a new world with 1.2.0 to explore the nine-layer city.
+Cities created with versions 1.0 and 1.1 load with their original generation rules and world heights. Unexplored chunks also use that version's terrain. The Strata City world type continues to use the 1.2.0 nine-layer generator.
+
+## Walk the drawer court prototype
+
+Create a **new** world with seed **271828** and choose one of these world types. Each adds a single trial district to the seventh layer at the origin. All other districts use the nine-layer city generator.
+
+| World type | Drawer walls | Old loading deck |
+| --- | --- | --- |
+| Drawer Court / Fracture | Present on suitable sites | Broken |
+| Drawer Court / Intact deck | Present on suitable sites | Intact |
+| Loading Court / Fracture | Ordinary loading floor | Broken |
+
+Leave the central ladder at the seventh interior landing (floor Y=1048). Take the south exit and walk east along the gallery to **X=8, Z=20**. Turn south through the opening. At **Z=26** turn east onto the old loading floor. For a quick start facing the opening, use `/tp @s 8.5 1049 20.5 0 0` in a world with commands enabled. Walk east, looking for the old route across the break and the point where the lower drain first comes into view. Continue into the eastern works. The drawer panels face north. Use a panel at arm height from the aisle to try opening it.
+
+Create separate worlds with the same seed to compare the routes. Seeds **314159** and **161803** vary the approach to a suitable court. Seed **3** tests a narrow site where even the drawer world type falls back to the ordinary district. For a dedicated server, the corresponding level types are `stratacity:drawer_court`, `stratacity:drawer_court_intact`, and `stratacity:drawer_court_plain`.
 
 ## Reach each layer from the access tower
 
@@ -47,4 +61,4 @@ For a dedicated server, install the same JAR on a Fabric server for Minecraft 1.
 
 ## Build from source
 
-Use JDK 17. Run `gradlew.bat build` on Windows or `sh gradlew build` on macOS and Linux. The output is `build/libs/strata-city-1.2.0.jar`.
+Use JDK 17. Run `gradlew.bat build` on Windows or `sh gradlew build` on macOS and Linux. The output is `build/libs/strata-city-1.3.0-alpha.1.jar`.

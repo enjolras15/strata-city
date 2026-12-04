@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=false": {
+      "model": "stratacity:block/drawer_closed"
+    },
+    "open=true": {
+      "model": "stratacity:block/drawer_open"
+    }
+  }
+}

@@ -16,6 +16,7 @@ public final class CityAccessCheck {
             checkCoast(seed);
         }
         ServiceAccessCheck.run();
+        DrawerCourtCheck.run();
     }
 
     private static void checkTower(long seed, int x, int z) {

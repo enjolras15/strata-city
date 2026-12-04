@@ -1,3 +1,7 @@
 {
-  "generator.stratacity.strata": "Strata City"
+  "generator.stratacity.strata": "Strata City",
+  "generator.stratacity.drawer_court": "Drawer Court / Fracture",
+  "generator.stratacity.drawer_court_intact": "Drawer Court / Intact deck",
+  "generator.stratacity.drawer_court_plain": "Loading Court / Fracture",
+  "block.stratacity.drawer_panel": "Drawer panel"
 }
