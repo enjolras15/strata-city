@@ -1,4 +1,11 @@
 {
+  "generator.stratacity.tower_districts": "階層都市・連絡塔と旧市街",
+  "biome.stratacity.housing": "旧市街の住居跡",
+  "biome.stratacity.works": "工業区",
+  "biome.stratacity.snowfield": "雪の空地",
+  "biome.stratacity.terraces": "海岸の遺構",
+  "structure.stratacity.transfer_tower": "連絡塔",
+  "structure.stratacity.drawer_wall": "引き出し壁",
   "generator.stratacity.strata": "階層都市",
   "generator.stratacity.drawer_court": "引き出し壁・破断あり",
   "generator.stratacity.drawer_court_intact": "引き出し壁・破断なし",

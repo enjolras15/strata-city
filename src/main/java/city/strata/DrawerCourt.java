@@ -28,6 +28,17 @@ final class DrawerCourt {
         return 20 + Math.max(4, Math.min(13, clearance / 2));
     }
 
+    boolean hasWallSite() { return acceptsWall; }
+    int lane() { return lane; }
+    int lastPanelX() { return joint - 12; }
+
+    int panelHeight(int x, int q) {
+        if (q == 3 && x >= 13 && x <= lastPanelX()) return 6;
+        if (q == 7 && x >= (clearance >= 20 ? 22 : 12)
+                && x <= lastPanelX() + (clearance >= 20 ? 1 : -3)) return 8;
+        return 0;
+    }
+
     void draw(Material[] b, int x, int z, boolean requestWall, boolean broken) {
         if (x < 4 || x > 84 || z < 18 || z > lane + 16) return;
         int dx = x - pierX, dz = z - pierZ;
@@ -135,13 +146,11 @@ final class DrawerCourt {
         int rowEnd = joint - 12;
         if (wall) {
             // The line behind the first row either stops short or leaves a gap at its entrance end.
-            boolean near = q == 3 && x >= 13 && x <= rowEnd;
-            boolean far = q == 7 && x >= (clearance >= 20 ? 22 : 12) && x <= rowEnd + (clearance >= 20 ? 1 : -3);
-            if (!near && !far) return;
+            int height = panelHeight(x, q);
+            if (height == 0) return;
             fill(b, -4, 0, POLISHED_BASALT);
-            int height = near ? 6 : 8;
             fill(b, 1, height, DRAWER_CLOSED);
-            if (near && x == 18) b[floor + 2] = DRAWER_OPENABLE;
+            if (q == 3 && x == 18) b[floor + 2] = DRAWER_OPENABLE;
             b[floor + height + 1] = POLISHED_ANDESITE;
         } else if (q == 5 && x >= 12 && x <= rowEnd) {
             // A narrow landing takes the smaller footprint without obstructing the through lane.

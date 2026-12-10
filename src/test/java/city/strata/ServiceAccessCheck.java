@@ -21,21 +21,28 @@ final class ServiceAccessCheck {
     private final int originX, originZ;
     private int baseY, queued;
 
-    private ServiceAccessCheck(long seed, int originX, int originZ) {
+    private ServiceAccessCheck(long seed, int originX, int originZ, boolean plateCity) {
         this.seed = seed;
         this.originX = originX;
         this.originZ = originZ;
         for (int z = MIN_Z; z < MIN_Z + DEPTH; z++) {
             for (int x = 0; x < WIDTH; x++) {
-                columns[index(x, z)] = CityAccessCheck.column(seed, x + originX, z + originZ);
+                if (plateCity) {
+                    Material[] column = new Material[1600];
+                    Arrays.fill(column, Material.AIR);
+                    PlateCity.column(seed, x + originX, z + originZ, column);
+                    columns[index(x, z)] = column;
+                } else {
+                    columns[index(x, z)] = CityAccessCheck.column(seed, x + originX, z + originZ);
+                }
             }
         }
     }
 
     static void run() {
-        for (int region = 0; region < 2; region++) {
+        for (int region = 0; region < 3; region++) {
             ServiceAccessCheck check = new ServiceAccessCheck(region == 0 ? 7211213509329551183L : -813L,
-                    region * -256, region * 256);
+                    region == 2 ? -1280 : region * -256, region == 2 ? 1280 : region * 256, region == 2);
             for (int tier = 0; tier < 9; tier++) {
                 check.walk(112 + 160 * tier - 24);
             }

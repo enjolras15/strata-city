@@ -1,0 +1,121 @@
+package city.strata;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.Optional;
+import net.minecraft.block.BlockState;
+import net.minecraft.block.Blocks;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.structure.StructureContext;
+import net.minecraft.structure.StructurePiece;
+import net.minecraft.structure.StructurePieceType;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.BlockBox;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.ChunkPos;
+import net.minecraft.util.math.random.Random;
+import net.minecraft.world.StructureWorldAccess;
+import net.minecraft.world.gen.StructureAccessor;
+import net.minecraft.world.gen.chunk.ChunkGenerator;
+import net.minecraft.world.gen.structure.Structure;
+import net.minecraft.world.gen.structure.StructureType;
+
+/** Registered starts for the regional transfer tower and rare fittings of a suitable freight court. */
+public final class CityLandmark extends Structure {
+    private static final Codec<CityLandmark> CODEC = RecordCodecBuilder.create(i -> i.group(
+        configCodecBuilder(i), Codec.BOOL.fieldOf("drawer_wall").forGetter(s -> s.wall)
+    ).apply(i, CityLandmark::new));
+    private static final StructureType<CityLandmark> TYPE = () -> CODEC;
+    private static final StructurePieceType PIECE = (context, tag) -> new Fittings(tag);
+    private final boolean wall;
+
+    private CityLandmark(Config config, boolean wall) {
+        super(config);
+        this.wall = wall;
+    }
+
+    public static void register() {
+        Identifier id = new Identifier("stratacity", "landmark");
+        Registry.register(Registries.STRUCTURE_TYPE, id, TYPE);
+        Registry.register(Registries.STRUCTURE_PIECE, id, PIECE);
+    }
+
+    @Override public StructureType<?> getType() { return TYPE; }
+
+    @Override protected Optional<StructurePosition> getStructurePosition(Context context) {
+        if (!(context.chunkGenerator() instanceof CityChunkGenerator city) || !city.usesTowerDistricts()) return Optional.empty();
+        int x = context.chunkPos().getStartX(), z = context.chunkPos().getStartZ();
+        if (PlateCity.local(x) != 0 || PlateCity.local(z) != 0) return Optional.empty();
+        long seed = CityChunkGenerator.layoutSeed(context.noiseConfig());
+        DrawerCourt court = wall ? City.wallSite(seed, x, z) : null;
+        if (wall && court == null) return Optional.empty();
+        int floor = PlateCity.deck(6) - 24;
+        BlockBox box = wall ? new BlockBox(x + 4, floor - 4, z + 18, x + 84, floor + 14, z + court.lane() + 15)
+            : new BlockBox(x - 17, 8, z - 17, x + 17, PlateCity.deck(8) + 16, z + 17);
+        BlockPos entrance = wall ? new BlockPos(x + 13, floor + 1, z + court.lane() + 2)
+            : new BlockPos(x, PlateCity.deck(0) + 1, z + 16);
+        return Optional.of(new StructurePosition(entrance, pieces -> pieces.addPiece(new Fittings(box, x, z, wall, seed))));
+    }
+
+    private static final class Fittings extends StructurePiece {
+        private final int x, z;
+        private final boolean wall;
+        private final long seed;
+
+        Fittings(BlockBox box, int x, int z, boolean wall, long seed) {
+            super(PIECE, 0, box);
+            this.x = x; this.z = z; this.wall = wall; this.seed = seed;
+        }
+
+        Fittings(NbtCompound nbt) {
+            super(PIECE, nbt);
+            x = nbt.getInt("AnchorX"); z = nbt.getInt("AnchorZ");
+            wall = nbt.getBoolean("Wall"); seed = nbt.getLong("LayoutSeed");
+        }
+
+        @Override protected void writeNbt(StructureContext context, NbtCompound tag) {
+            tag.putInt("AnchorX", x); tag.putInt("AnchorZ", z);
+            tag.putBoolean("Wall", wall); tag.putLong("LayoutSeed", seed);
+        }
+
+        @Override public void generate(StructureWorldAccess world, StructureAccessor accessor, ChunkGenerator generator,
+                Random random, BlockBox clip, ChunkPos chunk, BlockPos pivot) {
+            if (!wall) {
+                for (int i = 0; i < PlateCity.LEVELS; i++) {
+                    int top = PlateCity.deck(i);
+                    for (int floor : new int[]{top - 24, top}) {
+                        place(world, clip, x - 3, floor + 4, z + 16, Blocks.SEA_LANTERN.getDefaultState());
+                        place(world, clip, x + 3, floor + 4, z + 16, Blocks.EXPOSED_CUT_COPPER.getDefaultState());
+                    }
+                }
+                int roof = PlateCity.deck(8) + 9;
+                for (int y = roof + 1; y <= roof + 6; y++) place(world, clip, x + 5, y, z, Blocks.IRON_BARS.getDefaultState());
+                place(world, clip, x + 5, roof + 7, z, Blocks.LIGHTNING_ROD.getDefaultState());
+                return;
+            }
+            DrawerCourt court = City.wallSite(seed, x, z);
+            if (court == null) return;
+            int floor = PlateCity.deck(6) - 24;
+            for (int q : new int[]{3, 7}) {
+                int wz = z + court.lane() + q;
+                for (int u = 12; u <= court.lastPanelX() + 1; u++) {
+                    int height = court.panelHeight(u, q);
+                    if (height == 0) continue;
+                    place(world, clip, x + u, floor, wz, Blocks.POLISHED_BASALT.getDefaultState());
+                    for (int h = 1; h <= height; h++) {
+                        BlockState panel = DrawerBlocks.PANEL.getDefaultState().with(DrawerPanelBlock.MOVABLE, u == 18 && q == 3 && h == 2);
+                        place(world, clip, x + u, floor + h, wz, panel);
+                    }
+                    place(world, clip, x + u, floor + height + 1, wz, Blocks.POLISHED_ANDESITE.getDefaultState());
+                }
+            }
+        }
+
+        private static void place(StructureWorldAccess world, BlockBox clip, int x, int y, int z, BlockState state) {
+            BlockPos pos = new BlockPos(x, y, z);
+            if (clip.contains(pos)) world.setBlockState(pos, state, 2);
+        }
+    }
+}

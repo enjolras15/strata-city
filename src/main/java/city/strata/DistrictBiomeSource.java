@@ -1,0 +1,41 @@
+package city.strata;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.stream.Stream;
+import net.minecraft.registry.entry.RegistryEntry;
+import net.minecraft.world.biome.Biome;
+import net.minecraft.world.biome.source.BiomeSource;
+import net.minecraft.world.biome.source.util.MultiNoiseUtil;
+
+public final class DistrictBiomeSource extends BiomeSource {
+    public static final Codec<DistrictBiomeSource> CODEC = RecordCodecBuilder.create(i -> i.group(
+        Biome.REGISTRY_CODEC.fieldOf("coast").forGetter(s -> s.coast),
+        Biome.REGISTRY_CODEC.fieldOf("housing").forGetter(s -> s.housing),
+        Biome.REGISTRY_CODEC.fieldOf("works").forGetter(s -> s.works),
+        Biome.REGISTRY_CODEC.fieldOf("snowfield").forGetter(s -> s.snowfield)
+    ).apply(i, DistrictBiomeSource::new));
+
+    private final RegistryEntry<Biome> coast, housing, works, snowfield;
+
+    private DistrictBiomeSource(RegistryEntry<Biome> coast, RegistryEntry<Biome> housing,
+                                RegistryEntry<Biome> works, RegistryEntry<Biome> snowfield) {
+        this.coast = coast;
+        this.housing = housing;
+        this.works = works;
+        this.snowfield = snowfield;
+    }
+
+    @Override protected Codec<? extends BiomeSource> getCodec() { return CODEC; }
+    @Override protected Stream<RegistryEntry<Biome>> biomeStream() { return Stream.of(coast, housing, works, snowfield); }
+
+    @Override
+    public RegistryEntry<Biome> getBiome(int x, int y, int z, MultiNoiseUtil.MultiNoiseSampler sampler) {
+        return switch (PlateCity.district(x * 4, y * 4, z * 4)) {
+            case COAST -> coast;
+            case HOUSING -> housing;
+            case WORKS -> works;
+            case SNOWFIELD -> snowfield;
+        };
+    }
+}

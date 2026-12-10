@@ -1,14 +1,26 @@
-# Strata City 1.3.0-alpha.1
+# Strata City 1.3.0-alpha.2
 
 A world-generation mod for Minecraft Java Edition 1.20.1 using Fabric. Nine layers of hollow foundations rise above a coastline and enormous supporting columns. Look through broken floor edges into rooms, walk inside large pipes, and climb through breaches to reach their upper surfaces. The world seed changes coastlines, district outlines, damage, and equipment placement.
 
 ## Create a new city
 
 1. Set up a Fabric profile for Minecraft Java Edition **1.20.1**. Development used Fabric Loader **0.16.14**. [Official Fabric installer](https://fabricmc.net/use/installer/)
-2. Place **`strata-city-1.3.0-alpha.1.jar`** in the `mods` folder of that profile's game directory. If you use an earlier version, replace its Strata City JAR with the new one.
-3. Launch Fabric and select **Singleplayer → Create New World → World → World Type: Strata City**. In Japanese, the world type is **階層都市**. Create a world with any seed.
+2. Download the JAR and place it in the `mods` folder of that profile's game directory. If you use an earlier version, replace its Strata City JAR with the new one. [Download Strata City 1.3.0-alpha.2](dist/strata-city-1.3.0-alpha.2.jar?raw=1)
+3. Launch Fabric and choose **Singleplayer → Create New World → World → World Type → Strata City / Tower Districts** (**階層都市・連絡塔と旧市街**). Seed **271828** is the example walk below.
 
 Cities created with versions 1.0 and 1.1 load with their original generation rules and world heights. Unexplored chunks also use that version's terrain. The Strata City world type continues to use the 1.2.0 nine-layer generator.
+
+## Walk from the snowfield to the transfer tower
+
+The new world starts on the eighth plate, near **(0, 1233, 214)**. Face north, toward decreasing Z. The open apron gives way to apartments with bedsteads, wash basins, and internal ladders. Follow the avenue to the south door of the transfer tower at the origin. Climb its ladder to **Y=1393** and leave through the south door onto the smaller ninth plate. At an exposed ledge you can look back down onto the shelf you crossed.
+
+Each city spans roughly 1,150 blocks on its lowest plate and 380 on its highest. The hollow foundations share an axis and are 160 blocks apart vertically. Coastal terrain and the feet of the original piers remain at ground level. Housing clusters near a transfer tower, with tanks and overhead mains in the neighboring works. Wide open decks extend beyond the built-up area. On exposed upper plates, natural weather alternates between approximately 2–5 minutes of clear weather and 4–8 minutes of snowfall at normal tick speed.
+
+Use `/locate structure stratacity:transfer_tower` to find a transfer tower or `/locate structure stratacity:drawer_wall` to find a suitable seventh-layer freight court. The tower's south galleries reach the inside of each plate. On a dedicated server the new level type is `stratacity:tower_districts`.
+
+## Shuumatsu script
+
+Open **Options → Language** and select the row with **（終末文字）** after its name. The seven signs spell **しゅうまつもじ**. Vanilla menus, item and block names, and Strata City labels use Japanese readings. For example, an iron pickaxe reads **てつのつるはし** and bread reads **ぱん**. Small kana use smaller glyphs, and voiced and semi-voiced kana carry separate marks. Long item names use short forms that keep the material and variant distinguishable. Creative inventory search accepts hiragana and katakana. You can switch languages from the same menu in any world.
 
 ## Walk the drawer court prototype
 
@@ -24,7 +36,7 @@ Leave the central ladder at the seventh interior landing (floor Y=1048). Take th
 
 Create separate worlds with the same seed to compare the routes. Seeds **314159** and **161803** vary the approach to a suitable court. Seed **3** tests a narrow site where even the drawer world type falls back to the ordinary district. For a dedicated server, the corresponding level types are `stratacity:drawer_court`, `stratacity:drawer_court_intact`, and `stratacity:drawer_court_plain`.
 
-## Reach each layer from the access tower
+## Reach each layer in the original Strata City preset
 
 The tower at the origin is at **X=0, Z=0**. You may start on its roof. If so, descend the central ladder to reach the lower layers. From the coastline, approach the entrance on the tower's south side, toward increasing Z. The central ladder runs from ground level to the roof, with two exits per layer, one inside the foundation and one on its upper surface. Towers repeat every 256 blocks along both X and Z.
 
@@ -61,4 +73,4 @@ For a dedicated server, install the same JAR on a Fabric server for Minecraft 1.
 
 ## Build from source
 
-Use JDK 17. Run `gradlew.bat build` on Windows or `sh gradlew build` on macOS and Linux. The output is `build/libs/strata-city-1.3.0-alpha.1.jar`.
+Use JDK 17. Run `gradlew.bat build` on Windows or `sh gradlew build` on macOS and Linux. The output is `build/libs/strata-city-1.3.0-alpha.2.jar`. The editable script translations are UTF-8 hiragana in `src/main/resources/resourcepacks/shuumatsu/assets`. Gradle maps the readings to the bundled bitmap font when it packages the JAR.

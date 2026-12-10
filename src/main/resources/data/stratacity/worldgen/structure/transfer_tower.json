@@ -1,0 +1,10 @@
+{
+  "type": "stratacity:landmark",
+  "biomes": [
+    "stratacity:housing",
+    "stratacity:works"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "drawer_wall": false
+}

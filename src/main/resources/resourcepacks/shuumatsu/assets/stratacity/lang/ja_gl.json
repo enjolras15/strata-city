@@ -1,0 +1,14 @@
+{
+  "generator.stratacity.tower_districts": "かいそうとし・れんらくとうときゅうしがい",
+  "generator.stratacity.strata": "かいそうとし",
+  "generator.stratacity.drawer_court": "ひきだしかべ・はだんあり",
+  "generator.stratacity.drawer_court_intact": "ひきだしかべ・はだんなし",
+  "generator.stratacity.drawer_court_plain": "にうけゆか・はだんあり",
+  "biome.stratacity.housing": "きゅうしがいのじゅうきょあと",
+  "biome.stratacity.works": "こうぎょうく",
+  "biome.stratacity.snowfield": "ゆきのあきち",
+  "biome.stratacity.terraces": "かいがんのいこう",
+  "structure.stratacity.transfer_tower": "れんらくとう",
+  "structure.stratacity.drawer_wall": "ひきだしかべ",
+  "block.stratacity.drawer_panel": "ひきだしかべ"
+}

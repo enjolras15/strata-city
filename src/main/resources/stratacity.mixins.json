@@ -3,7 +3,7 @@
   "minVersion": "0.8",
   "package": "city.strata.mixin",
   "compatibilityLevel": "JAVA_17",
-  "mixins": ["BlocksMixin", "ChunkGeneratorsMixin"],
-  "client": ["CityFogMixin", "CityCloudsMixin"],
+  "mixins": ["BlocksMixin", "ItemsMixin", "ItemGroupMixin", "ChunkGeneratorsMixin", "BiomeSourcesMixin", "CityWeatherMixin", "CitySpawnMixin", "LandmarkRegistryMixin"],
+  "client": ["CityFogMixin", "CityCloudsMixin", "ScriptLanguageLabelMixin", "CreativeSearchMixin"],
   "injectors": { "defaultRequire": 1 }
 }

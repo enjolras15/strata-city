@@ -42,7 +42,8 @@ public final class CityChunkGenerator extends ChunkGenerator {
         DEEP_CITY("deep_city", 1600, City::column),
         DRAWER_COURT("drawer_court", 1600, (seed, x, z, out) -> City.column(seed, x, z, out, true, true)),
         DRAWER_COURT_INTACT("drawer_court_intact", 1600, (seed, x, z, out) -> City.column(seed, x, z, out, true, false)),
-        DRAWER_COURT_PLAIN("drawer_court_plain", 1600, (seed, x, z, out) -> City.column(seed, x, z, out, false, true));
+        DRAWER_COURT_PLAIN("drawer_court_plain", 1600, (seed, x, z, out) -> City.column(seed, x, z, out, false, true)),
+        TOWER_DISTRICTS("tower_districts", 1600, PlateCity::column);
 
         public final Identifier id;
         public final Codec<CityChunkGenerator> codec;
@@ -78,6 +79,10 @@ public final class CityChunkGenerator extends ChunkGenerator {
         return Layout.TERRACES.id.equals(dimensionType) || Layout.DEEP_CITY.id.equals(dimensionType);
     }
 
+    public boolean usesTowerDistricts() {
+        return layout == Layout.TOWER_DISTRICTS;
+    }
+
     private static BlockState[] createPalette() {
         Material[] materials = Material.values();
         BlockState[] states = new BlockState[materials.length];
@@ -100,7 +105,7 @@ public final class CityChunkGenerator extends ChunkGenerator {
         return states;
     }
 
-    private static long layoutSeed(NoiseConfig config) {
+    static long layoutSeed(NoiseConfig config) {
         return config.getOrCreateRandomDeriver(Layout.LEGACY.id).split(0, 0, 0).nextLong();
     }
 
@@ -175,9 +180,13 @@ public final class CityChunkGenerator extends ChunkGenerator {
     @Override public void buildSurface(ChunkRegion region, StructureAccessor structures, NoiseConfig config, Chunk chunk) {}
     @Override public void carve(ChunkRegion region, long seed, NoiseConfig config, BiomeAccess biomes,
                                 StructureAccessor structures, Chunk chunk, GenerationStep.Carver step) {}
-    @Override public void generateFeatures(StructureWorldAccess world, Chunk chunk, StructureAccessor structures) {}
+    @Override public void generateFeatures(StructureWorldAccess world, Chunk chunk, StructureAccessor structures) {
+        if (layout == Layout.TOWER_DISTRICTS) super.generateFeatures(world, chunk, structures);
+    }
     @Override public void setStructureStarts(DynamicRegistryManager registries, StructurePlacementCalculator placement,
-                                             StructureAccessor structures, Chunk chunk, StructureTemplateManager templates) {}
+                                             StructureAccessor structures, Chunk chunk, StructureTemplateManager templates) {
+        if (layout == Layout.TOWER_DISTRICTS) super.setStructureStarts(registries, placement, structures, chunk, templates);
+    }
     @Override public void populateEntities(ChunkRegion region) {}
     @Override public void getDebugHudText(List<String> lines, NoiseConfig config, BlockPos pos) {}
 }

@@ -2,7 +2,7 @@ plugins {
     id 'fabric-loom' version '1.6.12'
 }
 
-version = '1.3.0-alpha.1'
+version = '1.3.0-alpha.2'
 group = 'city.strata'
 
 dependencies {
@@ -23,8 +23,19 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 processResources {
+    filteringCharset = 'UTF-8'
     inputs.property 'version', project.version
     filesMatching('fabric.mod.json') { expand(version: project.version) }
+    // Keep the editable translations in kana. Only the selected locale and its
+    // name use these private glyphs, including when the Unicode font is enabled.
+    filesMatching(['resourcepacks/shuumatsu/assets/*/lang/ja_gl.json', 'resourcepacks/shuumatsu/pack.mcmeta']) {
+        filter { line ->
+            line.replaceAll(/[ぁ-ゖー]/) { kana ->
+                int offset = kana == 'ー' ? 86 : ((int) kana.charAt(0)) - 0x3041
+                Character.toString((char) (0xeb00 + offset))
+            }
+        }
+    }
 }
 
 tasks.register('checkCityAccess', JavaExec) {

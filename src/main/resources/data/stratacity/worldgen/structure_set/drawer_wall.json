@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "stratacity:drawer_wall",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 817204,
+    "spacing": 80,
+    "separation": 79,
+    "locate_offset": [
+      12,
+      0,
+      14
+    ]
+  }
+}

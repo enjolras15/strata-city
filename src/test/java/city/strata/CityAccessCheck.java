@@ -17,6 +17,8 @@ public final class CityAccessCheck {
         }
         ServiceAccessCheck.run();
         DrawerCourtCheck.run();
+        PlateCityCheck.run();
+        ScriptLanguageCheck.run();
     }
 
     private static void checkTower(long seed, int x, int z) {

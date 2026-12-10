@@ -1,4 +1,11 @@
 {
+  "generator.stratacity.tower_districts": "Strata City / Tower Districts",
+  "biome.stratacity.housing": "Old Residential Quarter",
+  "biome.stratacity.works": "Industrial Quarter",
+  "biome.stratacity.snowfield": "Open Snow Deck",
+  "biome.stratacity.terraces": "Coastal Ruins",
+  "structure.stratacity.transfer_tower": "Transfer Tower",
+  "structure.stratacity.drawer_wall": "Drawer Wall",
   "generator.stratacity.strata": "Strata City",
   "generator.stratacity.drawer_court": "Drawer Court / Fracture",
   "generator.stratacity.drawer_court_intact": "Drawer Court / Intact deck",

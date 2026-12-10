@@ -27,11 +27,7 @@ public final class City {
                                boolean trial, boolean walls, boolean broken) {
         int dx = (x + 128 & 255) - 128, dz = (z + 128 & 255) - 128;
         int cx = x - dx, cz = z - dz;
-        District district = LAST_DISTRICT.get();
-        if (district == null || district.seed != seed || district.x != cx || district.z != cz) {
-            district = new District(seed, cx, cz);
-            LAST_DISTRICT.set(district);
-        }
+        District district = district(seed, cx, cz);
         int ground = ground(seed, x, z, dx, dz, out);
         // Aprons have level exits. Outside them the upper and lower skins bend independently.
         double apron = clamp((Math.max(Math.abs(dx), Math.abs(dz)) - 27) / 32.0);
@@ -62,24 +58,45 @@ public final class City {
             }
         }
         for (Pier pier : district.piers) pier.draw(out, dx, dz, ground);
-        // A level elbow of the central service gallery connects the south door to the eastern works.
+        serviceGalleries(out, dx, dz, district, DECKS.length - 1);
+        shaft(out, dx, dz, ground);
+        if (trial && cx == 0 && cz == 0) district.court.draw(out, dx, dz, walls, broken);
+    }
+
+    // The elbow of the central service gallery connects the south door to the eastern works.
+    private static void serviceGalleries(Material[] out, int dx, int dz, District district, int lastDeck) {
         boolean corridor = dx >= -2 && dx <= 29 && Math.abs(dz - 20) <= 2
                 || Math.abs(dx - 27) <= 2 && dz >= -2 && dz <= 22
                 || dx >= 25 && dx <= 30 && Math.abs(dz) <= 2;
         if (corridor) {
-            for (int deck : DECKS) {
-                int floor = deck - SHAFT_FLOOR_DEPTH;
+            for (int i = 0; i <= lastDeck; i++) {
+                int floor = DECKS[i] - SHAFT_FLOOR_DEPTH;
                 fill(out, floor - 1, floor, POLISHED_ANDESITE);
                 fill(out, floor + 1, floor + 4, AIR);
             }
         }
         if (dx >= 30 && dx <= 84 && Math.abs(dz) <= 20) {
-            for (int i = 0; i < DECKS.length; i++) {
+            for (int i = 0; i <= lastDeck; i++) {
                 ServiceQuarter.draw(district.worksSeed, dx, dz, i, DECKS[i], out);
             }
         }
-        shaft(out, dx, dz, ground);
-        if (trial && district.court != null) district.court.draw(out, dx, dz, walls, broken);
+    }
+
+    static void regionalGalleries(long seed, int x, int z, int dx, int dz, int lastDeck, Material[] out) {
+        District district = district(seed, x - dx, z - dz);
+        serviceGalleries(out, dx, dz, district, lastDeck);
+        if (lastDeck < 6 || district.court == null) return;
+        int floor = DECKS[6] - SHAFT_FLOOR_DEPTH;
+        if (dx >= -2 && dx <= 82 && Math.abs(dz - 20) <= 2) {
+            fill(out, floor - 1, floor, POLISHED_ANDESITE);
+            fill(out, floor + 1, floor + 4, AIR);
+        }
+        district.court.draw(out, dx, dz, false, true);
+    }
+
+    static DrawerCourt wallSite(long seed, int cx, int cz) {
+        DrawerCourt court = district(seed, cx, cz).court;
+        return court != null && court.hasWallSite() ? court : null;
     }
 
     private static double clamp(double x) {
@@ -173,15 +190,15 @@ public final class City {
         return top;
     }
 
-    private static void fill(Material[] out, int from, int to, Material material) {
+    static void fill(Material[] out, int from, int to, Material material) {
         if (to >= from) Arrays.fill(out, from - MIN_Y, to - MIN_Y + 1, material);
     }
 
-    private static void set(Material[] out, int y, Material material) {
+    static void set(Material[] out, int y, Material material) {
         out[y - MIN_Y] = material;
     }
 
-    private static double terrainNoise(long seed, int x, int z, int scale) {
+    static double terrainNoise(long seed, int x, int z, int scale) {
         int gx = Math.floorDiv(x, scale);
         int gz = Math.floorDiv(z, scale);
         double tx = Math.floorMod(x, scale) / (double) scale;
@@ -201,7 +218,7 @@ public final class City {
         return (hash(seed, x, z) >>> 11) * 0x1.0p-52 - 1;
     }
 
-    private static long hash(long seed, int x, int z) {
+    static long hash(long seed, int x, int z) {
         long bits = seed ^ x * 0x632be59bd9b4e019L ^ z * 0x9e3779b97f4a7c15L;
         bits = (bits ^ bits >>> 30) * 0xbf58476d1ce4e5b9L;
         bits = (bits ^ bits >>> 27) * 0x94d049bb133111ebL;
@@ -266,6 +283,34 @@ public final class City {
         set(out, top, skin);
     }
 
+    private static District district(long seed, int cx, int cz) {
+        District result = LAST_DISTRICT.get();
+        if (result == null || result.seed != seed || result.x != cx || result.z != cz) {
+            result = new District(seed, cx, cz);
+            LAST_DISTRICT.set(result);
+        }
+        return result;
+    }
+
+    /** The original shoreline and footings carry the larger plates as well. */
+    static void regionalSupports(long seed, int x, int z, int lastDeck, boolean transferTower, Material[] out) {
+        int dx = (x + 128 & 255) - 128, dz = (z + 128 & 255) - 128;
+        int ground = ground(seed, x, z, dx, dz, out);
+        District district = district(seed, x - dx, z - dz);
+        for (Pier pier : district.piers) {
+            if (pier.baseDeck < 0) pier.draw(out, dx, dz, ground, lastDeck);
+        }
+        if (dx * dx + dz * dz > 32 * 32) return;
+        shaft(out, dx, dz, ground);
+        if (!transferTower) {
+            // Small service shafts stay with their old foundations. Only a regional
+            // transfer tower serves all nine plates. Isolated coastal stumps are capped.
+            int cap = lastDeck < 0 ? 48 : DECKS[0] + 2;
+            Arrays.fill(out, cap + 1 - MIN_Y, out.length, AIR);
+            if (dx * dx + dz * dz < 15 * 15 && (dx != 0 || dz != 0)) set(out, cap, GRAY_CONCRETE);
+        }
+    }
+
     private static final class District {
         final long seed;
         final int x, z;
@@ -283,12 +328,12 @@ public final class City {
             for (int i = 0; i < shelves.length; i++) shelves[i] = new Shelf(seed, x, z, i);
             for (int i = 0; i < piers.length; i++) piers[i] = new Pier(this, i);
             for (int i = 0; i < frames.length; i++) frames[i] = new GalleryFrame(hash(seed + 127L * i, x, z));
-            // Only the origin trial district shares both the central freight gallery and eastern works.
-            if (x == 0 && z == 0) {
+            if (x == 0 && z == 0 || x % PlateCity.PERIOD == 0 && z % PlateCity.PERIOD == 0
+                    && (worksSeed & 3) == 0) {
                 Pier pier = piers[3];
                 Shelf shelf = shelves[6];
                 int lane = DrawerCourt.lane(pier.z - pier.radius - 20);
-                double wear = terrainNoise(shelf.seed, 80, lane, 32);
+                double wear = terrainNoise(shelf.seed, x + 80, z + lane, 32);
                 boolean connected = shelf.margin(80, lane, wear) >= 0;
                 court = new DrawerCourt(DECKS[6] - SHAFT_FLOOR_DEPTH, pier.x, pier.z,
                         pier.radius, pier.head[6] && connected);
@@ -498,13 +543,18 @@ public final class City {
         }
 
         void draw(Material[] out, int dx, int dz, int ground) {
+            draw(out, dx, dz, ground, Integer.MAX_VALUE);
+        }
+
+        void draw(Material[] out, int dx, int dz, int ground, int lastDeck) {
             int u = dx - x, v = dz - z;
             int r2 = u * u + v * v, flare = radius + 13;
             if (r2 > flare * flare) return;
             int lower = baseDeck < 0 ? ground : DECKS[baseDeck];
             int r = (int) Math.ceil(Math.sqrt(r2));
             for (int i = baseDeck + 1; i < DECKS.length; i++) {
-                if (!head[i]) continue;
+                if (lastDeck == Integer.MAX_VALUE && !head[i]) continue;
+                if (lastDeck != Integer.MAX_VALUE && i > Math.max(0, lastDeck)) break;
                 int floor = DECKS[i];
                 // Branching capitals overlap the locally varying underside of the plate.
                 int ceiling = floor - 24;
@@ -521,6 +571,7 @@ public final class City {
                 }
                 lower = floor;
             }
+            if (lastDeck < 0) Arrays.fill(out, 49 - MIN_Y, out.length, AIR);
         }
     }
 

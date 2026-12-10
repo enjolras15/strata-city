@@ -1,0 +1,6 @@
+{
+  "pack": { "pack_format": 15, "description": "Strata City" },
+  "language": {
+    "ja_gl": { "name": "しゅうまつもじ", "region": "終末文字", "bidirectional": false }
+  }
+}
