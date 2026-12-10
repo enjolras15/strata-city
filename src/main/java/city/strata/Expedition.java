@@ -61,12 +61,18 @@ public final class Expedition {
     public static final Item RATION = new Item(new Item.Settings().food(
             new FoodComponent.Builder().hunger(6).saturationModifier(0.65F).build()));
 
+    public static final EntityType<RestSeatBlock.Occupant> SEAT_TYPE = EntityType.Builder
+            .<RestSeatBlock.Occupant>create(RestSeatBlock.Occupant::new, SpawnGroup.MISC)
+            .setDimensions(0.25F, 0.2F).disableSaving().disableSummon().build("stratacity:seat");
     public static final EntityType<KettenkradEntity> TRACK_TYPE = EntityType.Builder
             .<KettenkradEntity>create(KettenkradEntity::new, SpawnGroup.MISC).setDimensions(1.65F, 1.25F)
             .trackingTickInterval(1).build("stratacity:kettenkrad");
     public static final EntityType<LiftCarEntity> CAR_TYPE = EntityType.Builder
             .<LiftCarEntity>create(LiftCarEntity::new, SpawnGroup.MISC).setDimensions(2.45F, 2.7F)
             .trackingTickInterval(1).build("stratacity:lift_car");
+    public static final EntityType<LiftCarEntity> FREIGHT_TYPE = EntityType.Builder
+            .<LiftCarEntity>create(LiftCarEntity::new, SpawnGroup.MISC).setDimensions(4.7F, 3.75F)
+            .trackingTickInterval(1).build("stratacity:freight_lift");
     public static final EntityType<CartridgeEntity> ROUND_TYPE = EntityType.Builder
             .<CartridgeEntity>create(CartridgeEntity::new, SpawnGroup.MISC).setDimensions(0.18F, 0.18F)
             .trackingTickInterval(2).build("stratacity:cartridge");
@@ -74,8 +80,10 @@ public final class Expedition {
     private Expedition() {}
 
     public static void registerEntities() {
+        Registry.register(Registries.ENTITY_TYPE, new Identifier("stratacity", "seat"), SEAT_TYPE);
         Registry.register(Registries.ENTITY_TYPE, new Identifier("stratacity", "kettenkrad"), TRACK_TYPE);
         Registry.register(Registries.ENTITY_TYPE, new Identifier("stratacity", "lift_car"), CAR_TYPE);
+        Registry.register(Registries.ENTITY_TYPE, new Identifier("stratacity", "freight_lift"), FREIGHT_TYPE);
         Registry.register(Registries.ENTITY_TYPE, new Identifier("stratacity", "cartridge"), ROUND_TYPE);
     }
 
@@ -86,5 +94,6 @@ public final class Expedition {
         Items.register(new Identifier("stratacity", "ration"), RATION);
         Items.register(LiftControlBlock.UP);
         Items.register(LiftControlBlock.DOWN);
+        Items.register(RestSeatBlock.CHAIR);
     }
 }

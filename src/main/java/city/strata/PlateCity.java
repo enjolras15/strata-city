@@ -8,6 +8,7 @@ final class PlateCity {
     static final int PERIOD = 1280;
     static final int LEVELS = 9;
     enum District { COAST, HOUSING, WORKS, SNOWFIELD }
+    enum Plan { PLATES, CONTINENTAL, OLD_QUARTERS }
 
     private PlateCity() {}
 
@@ -42,10 +43,11 @@ final class PlateCity {
     }
 
     static void column(long seed, int x, int z, Material[] out) {
-        column(seed, x, z, out, false);
+        column(seed, x, z, out, Plan.PLATES);
     }
 
-    static void column(long seed, int x, int z, Material[] out, boolean continental) {
+    static void column(long seed, int x, int z, Material[] out, Plan plan) {
+        boolean continental = plan != Plan.PLATES;
         int dx = local(x), dz = local(z);
         int d = distance(dx, dz);
         int coast = continental ? ContinentalCity.crossSection(seed, x, z)
@@ -60,6 +62,8 @@ final class PlateCity {
         long citySeed = hash(seed, x - dx, z - dz);
         long weathering = hash(seed, x >> 3, z >> 3);
         int towerTop = continental && tower ? ContinentalCity.towerTop(seed, x - dx, z - dz) : -1;
+        TransferTower.Kind towerKind = plan == Plan.OLD_QUARTERS
+            ? TransferTower.kind(seed, x - dx, z - dz) : TransferTower.Kind.LEGACY;
         for (int level = 0; level <= last; level++) {
             int top = deck(level);
             int margin = margin(level, coast, well, continental);
@@ -69,6 +73,8 @@ final class PlateCity {
             if (fracture <= 1 || margin < 3) continue;
 
             District district = district(x, top, z);
+            if (plan == Plan.OLD_QUARTERS && level <= towerTop
+                    && WashCourt.draw(out, citySeed, dx, dz, level, top)) continue;
             if (district == District.SNOWFIELD) {
                 // Drift lines on exposed shelves. Snow from the weather uses vanilla skylight rules.
                 if (level == last && Math.abs(dx) > 4 && (weathering & 15) < 11) set(out, top + 1, SNOW);
@@ -76,7 +82,7 @@ final class PlateCity {
                     fill(out, top + 1, top + 2, EXPOSED_CUT_COPPER);
                 }
             } else if (d > 26 && !serviceYard(dx, dz, level)
-                    && !(level <= towerTop && TransferTower.inYard(dx, dz))) {
+                    && !(level <= towerTop && TransferTower.inYard(dx, dz, towerKind))) {
                 if (district == District.HOUSING) housing(out, citySeed, dx, dz, level, top);
                 else works(out, citySeed, dx, dz, level, top);
             }
@@ -84,7 +90,10 @@ final class PlateCity {
         if (dx >= -2 && dx <= 84 && dz >= -20 && dz <= 50) {
             City.regionalGalleries(seed, x, z, dx, dz, continental ? Math.min(last, towerTop) : last, out);
         }
-        if (towerTop >= 0 && TransferTower.inYard(dx, dz)) TransferTower.draw(out, dx, dz, towerTop);
+        if (towerTop >= 0) {
+            if (TransferTower.inYard(dx, dz, towerKind)) TransferTower.draw(out, dx, dz, towerTop, towerKind);
+            if (towerKind == TransferTower.Kind.FREIGHT) TransferTower.freightLanding(out, dx, dz, towerTop);
+        }
     }
 
     private static int margin(int level, int coast, int well, boolean continental) {

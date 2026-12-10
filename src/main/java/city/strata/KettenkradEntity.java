@@ -2,6 +2,7 @@ package city.strata;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.MovementType;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
@@ -24,6 +25,11 @@ public final class KettenkradEntity extends TransitEntity {
     @Override public void tick() {
         super.tick();
         if (getWorld().isClient) return;
+        if (hasVehicle()) {
+            speed = 0;
+            setVelocity(Vec3d.ZERO);
+            return;
+        }
         double target = 0;
         if (getFirstPassenger() instanceof PlayerEntity driver) {
             float throttle = MathHelper.clamp(driver.forwardSpeed, -1, 1);
@@ -44,6 +50,10 @@ public final class KettenkradEntity extends TransitEntity {
 
     @Override public boolean canHit() { return !isRemoved(); }
     @Override public boolean isCollidable() { return !isRemoved(); }
+    @Override public Vec3d updatePassengerForDismount(LivingEntity rider) {
+        if (getVehicle() instanceof LiftCarEntity lift) return lift.updatePassengerForDismount(rider);
+        return super.updatePassengerForDismount(rider);
+    }
     @Override protected boolean canAddPassenger(Entity passenger) {
         return passenger instanceof PlayerEntity && getPassengerList().size() < 2;
     }

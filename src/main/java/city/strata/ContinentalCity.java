@@ -7,7 +7,7 @@ final class ContinentalCity {
     private ContinentalCity() {}
 
     static void column(long seed, int x, int z, Material[] out) {
-        PlateCity.column(seed, x, z, out, true);
+        PlateCity.column(seed, x, z, out, PlateCity.Plan.CONTINENTAL);
     }
 
     static int halfWidth(int level) {

@@ -3,7 +3,7 @@
     "minecraft:overworld": {
       "type": "stratacity:deep_city",
       "generator": {
-        "type": "stratacity:continental",
+        "type": "stratacity:old_quarters",
         "biome_source": {
           "type": "stratacity:districts",
           "coast": "stratacity:terraces",

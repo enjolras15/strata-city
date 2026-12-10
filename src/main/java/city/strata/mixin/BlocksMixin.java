@@ -2,6 +2,7 @@ package city.strata.mixin;
 
 import city.strata.DrawerBlocks;
 import city.strata.LiftControlBlock;
+import city.strata.RestSeatBlock;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
@@ -20,6 +21,7 @@ abstract class BlocksMixin {
         opcode = Opcodes.PUTSTATIC, shift = At.Shift.AFTER))
     private static void registerDrawer(CallbackInfo callback) {
         DrawerBlocks.register();
+        Registry.register(Registries.BLOCK, new Identifier("stratacity", "old_armchair"), RestSeatBlock.CHAIR);
         Registry.register(Registries.BLOCK, new Identifier("stratacity", "lift_up"), LiftControlBlock.UP);
         Registry.register(Registries.BLOCK, new Identifier("stratacity", "lift_down"), LiftControlBlock.DOWN);
     }

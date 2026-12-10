@@ -16,6 +16,7 @@ abstract class TransitSchemaMixin {
     private void registerTransit(Schema schema, CallbackInfoReturnable<Map<String, Supplier<TypeTemplate>>> result) {
         schema.registerSimple(result.getReturnValue(), "stratacity:kettenkrad");
         schema.registerSimple(result.getReturnValue(), "stratacity:lift_car");
+        schema.registerSimple(result.getReturnValue(), "stratacity:freight_lift");
         schema.registerSimple(result.getReturnValue(), "stratacity:cartridge");
     }
 }

@@ -44,7 +44,8 @@ public final class CityChunkGenerator extends ChunkGenerator {
         DRAWER_COURT_INTACT("drawer_court_intact", 1600, (seed, x, z, out) -> City.column(seed, x, z, out, true, false)),
         DRAWER_COURT_PLAIN("drawer_court_plain", 1600, (seed, x, z, out) -> City.column(seed, x, z, out, false, true)),
         TOWER_DISTRICTS("tower_districts", 1600, PlateCity::column),
-        CONTINENTAL("continental", 1600, ContinentalCity::column);
+        CONTINENTAL("continental", 1600, ContinentalCity::column),
+        OLD_QUARTERS("old_quarters", 1600, (seed, x, z, out) -> PlateCity.column(seed, x, z, out, PlateCity.Plan.OLD_QUARTERS));
 
         public final Identifier id;
         public final Codec<CityChunkGenerator> codec;
@@ -85,7 +86,11 @@ public final class CityChunkGenerator extends ChunkGenerator {
     }
 
     public boolean usesContinentalPlates() {
-        return layout == Layout.CONTINENTAL;
+        return layout == Layout.CONTINENTAL || usesOldQuarters();
+    }
+
+    boolean usesOldQuarters() {
+        return layout == Layout.OLD_QUARTERS;
     }
 
     private static BlockState[] createPalette() {
@@ -95,6 +100,11 @@ public final class CityChunkGenerator extends ChunkGenerator {
             if (material == Material.DRAWER_CLOSED || material == Material.DRAWER_OPENABLE) {
                 states[material.ordinal()] = DrawerBlocks.PANEL.getDefaultState()
                     .with(DrawerPanelBlock.MOVABLE, material == Material.DRAWER_OPENABLE);
+            } else if (material == Material.REST_SEAT) {
+                states[material.ordinal()] = RestSeatBlock.CHAIR.getDefaultState();
+            } else if (material == Material.FREIGHT_UP || material == Material.FREIGHT_DOWN) {
+                states[material.ordinal()] = (material == Material.FREIGHT_UP ? LiftControlBlock.UP : LiftControlBlock.DOWN)
+                    .getDefaultState().with(LiftControlBlock.FREIGHT, true);
             } else if (material == Material.LIFT_UP || material == Material.LIFT_DOWN) {
                 states[material.ordinal()] = (material == Material.LIFT_UP ? LiftControlBlock.UP : LiftControlBlock.DOWN).getDefaultState();
             } else if (material == Material.LADDER_SOUTH) {

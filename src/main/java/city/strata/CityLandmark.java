@@ -22,7 +22,7 @@ import net.minecraft.world.gen.chunk.ChunkGenerator;
 import net.minecraft.world.gen.structure.Structure;
 import net.minecraft.world.gen.structure.StructureType;
 
-/** Registered starts for the regional transfer tower and rare fittings of a suitable freight court. */
+/** Registered starts for the regional tower and the memorial wall on a suitable foundation. */
 public final class CityLandmark extends Structure {
     private static final Codec<CityLandmark> CODEC = RecordCodecBuilder.create(i -> i.group(
         configCodecBuilder(i), Codec.BOOL.fieldOf("drawer_wall").forGetter(s -> s.wall)
@@ -107,6 +107,8 @@ public final class CityLandmark extends Structure {
             DrawerCourt court = City.wallSite(seed, x, z);
             if (court == null) return;
             int floor = PlateCity.deck(6) - 24;
+            boolean memorial = generator instanceof CityChunkGenerator city && city.usesOldQuarters();
+            int cupColumn = Math.min(court.lastPanelX(), 14 + (int) (City.hash(seed, x, z) & 3));
             for (int q : new int[]{3, 7}) {
                 int wz = z + court.lane() + q;
                 for (int u = 12; u <= court.lastPanelX() + 1; u++) {
@@ -114,7 +116,10 @@ public final class CityLandmark extends Structure {
                     if (height == 0) continue;
                     place(world, clip, x + u, floor, wz, Blocks.POLISHED_BASALT.getDefaultState());
                     for (int h = 1; h <= height; h++) {
-                        BlockState panel = DrawerBlocks.PANEL.getDefaultState().with(DrawerPanelBlock.MOVABLE, u == 18 && q == 3 && h == 2);
+                        boolean cup = memorial && q == 3 && h == 1 && u == cupColumn;
+                        BlockState panel = DrawerBlocks.PANEL.getDefaultState()
+                            .with(DrawerPanelBlock.MOVABLE, cup || u == 18 && q == 3 && h == 2)
+                            .with(DrawerPanelBlock.KEEPSAKE, cup);
                         place(world, clip, x + u, floor + h, wz, panel);
                     }
                     place(world, clip, x + u, floor + height + 1, wz, Blocks.POLISHED_ANDESITE.getDefaultState());

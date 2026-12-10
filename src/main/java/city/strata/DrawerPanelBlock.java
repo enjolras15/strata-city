@@ -9,6 +9,7 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.BooleanProperty;
 import net.minecraft.state.property.Properties;
+import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
@@ -23,6 +24,7 @@ import net.minecraft.world.World;
 public final class DrawerPanelBlock extends Block {
     static final BooleanProperty MOVABLE = BooleanProperty.of("movable");
     static final BooleanProperty OPEN = Properties.OPEN;
+    static final BooleanProperty KEEPSAKE = BooleanProperty.of("keepsake");
 
     private static final VoxelShape EXTENDED = VoxelShapes.union(VoxelShapes.fullCube(),
         Block.createCuboidShape(0, 0, -6, 16, 8, 0));
@@ -34,12 +36,12 @@ public final class DrawerPanelBlock extends Block {
 
     DrawerPanelBlock(Settings settings) {
         super(settings);
-        setDefaultState(getDefaultState().with(MOVABLE, false).with(OPEN, false));
+        setDefaultState(getDefaultState().with(MOVABLE, false).with(OPEN, false).with(KEEPSAKE, false));
     }
 
     @Override
     protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
-        builder.add(MOVABLE, OPEN);
+        builder.add(MOVABLE, OPEN, KEEPSAKE);
     }
 
     @Override
@@ -51,6 +53,7 @@ public final class DrawerPanelBlock extends Block {
         if (opening && !world.getBlockState(pos.north()).isAir()) return ActionResult.PASS;
         if (!world.isClient) {
             world.setBlockState(pos, state.with(OPEN, opening), Block.NOTIFY_ALL);
+            if (opening && state.get(KEEPSAKE)) player.sendMessage(Text.translatable("message.stratacity.keepsake_cup"), true);
             world.playSound(null, pos, opening ? SoundEvents.BLOCK_BARREL_OPEN : SoundEvents.BLOCK_BARREL_CLOSE,
                 SoundCategory.BLOCKS, 0.45F, 0.75F);
         }

@@ -9,6 +9,7 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
@@ -21,20 +22,24 @@ public final class LiftCarEntity extends TransitEntity {
         setNoGravity(true);
     }
 
-    static boolean board(PlayerEntity player, BlockPos axis, int target) {
+    static boolean board(PlayerEntity player, BlockPos axis, int target, boolean freight) {
         World world = player.getWorld();
-        var car = new LiftCarEntity(Expedition.CAR_TYPE, world);
+        Entity load = player.hasVehicle() ? player.getVehicle() : player;
+        var car = new LiftCarEntity(freight ? Expedition.FREIGHT_TYPE : Expedition.CAR_TYPE, world);
         car.departure = axis.getY();
         car.destination = target;
         car.setPosition(axis.getX() + 0.5, axis.getY(), axis.getZ() + 0.5);
         Box route = car.getBoundingBox().stretch(0, target - axis.getY(), 0);
-        if (car.exitAt(player, target) == null || world.getBlockCollisions(car, route).iterator().hasNext()
+        if (car.exitAt(load, target) == null || world.getBlockCollisions(car, route).iterator().hasNext()
                 || !world.getEntitiesByClass(LiftCarEntity.class, route, other -> true).isEmpty()) return false;
         if (!world.spawnEntity(car)) return false;
-        if (!player.startRiding(car)) {
+        // A load just delivered to an intermediate landing can immediately take the next cage.
+        if (!load.startRiding(car, freight)) {
             car.discard();
             return false;
         }
+        car.updatePassengerPosition(load);
+        for (Entity passenger : load.getPassengerList()) load.updatePassengerPosition(passenger);
         car.playSound(SoundEvents.BLOCK_CHAIN_PLACE, 0.7F, 0.75F);
         return true;
     }
@@ -50,35 +55,47 @@ public final class LiftCarEntity extends TransitEntity {
         }
         setPosition(getX(), getY() + dy, getZ());
         if (age % 24 == 0) playSound(SoundEvents.BLOCK_CHAIN_STEP, 0.4F, 0.65F);
-        if (getY() == destination) unload(destination);
+        if (getY() == destination && !unload(destination)) unload(departure);
     }
 
-    private void unload(int stop) {
-        for (Entity rider : getPassengerList()) {
-            if (rider instanceof LivingEntity living) {
-                Vec3d exit = exitAt(living, stop);
-                if (exit == null) exit = updatePassengerForDismount(living);
-                rider.stopRiding();
-                rider.requestTeleport(exit.x, exit.y, exit.z);
-                rider.fallDistance = 0;
-                if (rider instanceof PlayerEntity player && stop == destination)
-                    player.sendMessage(Text.translatable("message.stratacity.lift_arrived", stop), true);
-            }
+    private boolean unload(int stop) {
+        Entity load = getFirstPassenger();
+        if (load == null) return false;
+        Vec3d exit = exitAt(load, stop);
+        if (exit == null) return false;
+        load.stopRiding();
+        load.requestTeleport(exit.x, exit.y, exit.z);
+        load.setVelocity(Vec3d.ZERO);
+        load.fallDistance = 0;
+        if (stop == destination) {
+            load.streamSelfAndPassengers().filter(PlayerEntity.class::isInstance).forEach(rider ->
+                ((PlayerEntity) rider).sendMessage(Text.translatable("message.stratacity.lift_arrived", stop), true));
         }
         playSound(SoundEvents.BLOCK_NOTE_BLOCK_CHIME.value(), 0.5F, 0.85F);
         discard();
+        return true;
     }
 
-    private Vec3d exitAt(LivingEntity rider, int y) {
+    private Vec3d exitAt(Entity rider, int y) {
         for (int z = 4; z <= 9; z++) {
             for (int x : new int[]{0, -1, 1, -2, 2, -3, 3}) {
                 Vec3d feet = new Vec3d(getX() + x, y, getZ() + z);
-                BlockPos floor = BlockPos.ofFloored(feet).down();
-                if (getWorld().getBlockState(floor).isSideSolidFullSquare(getWorld(), floor, net.minecraft.util.math.Direction.UP)
-                        && getWorld().isSpaceEmpty(rider, rider.getDimensions(rider.getPose()).getBoxAt(feet))) return feet;
+                Box space = rider.getDimensions(rider.getPose()).getBoxAt(feet);
+                if (rider instanceof KettenkradEntity) space = space.stretch(0, 1.8, 0);
+                if (supported(space, y - 1) && getWorld().isSpaceEmpty(rider, space)) return feet;
             }
         }
         return null;
+    }
+
+    private boolean supported(Box box, int floorY) {
+        for (int x = MathHelper.floor(box.minX); x <= MathHelper.floor(box.maxX - 0.000001); x++) {
+            for (int z = MathHelper.floor(box.minZ); z <= MathHelper.floor(box.maxZ - 0.000001); z++) {
+                BlockPos floor = new BlockPos(x, floorY, z);
+                if (!getWorld().getBlockState(floor).isSideSolidFullSquare(getWorld(), floor, Direction.UP)) return false;
+            }
+        }
+        return true;
     }
 
     @Override public Vec3d updatePassengerForDismount(LivingEntity rider) {

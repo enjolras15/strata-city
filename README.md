@@ -1,28 +1,28 @@
-# Strata City 1.3.0-alpha.3
+# Strata City 1.3.0-alpha.4
 
 A world-generation mod for Minecraft Java Edition 1.20.1 using Fabric. Nine layers of hollow foundations rise above a coastline and enormous supporting columns. Look through broken floor edges into rooms, walk inside large pipes, and climb through breaches to reach their upper surfaces. The world seed changes coastlines, district outlines, damage, and equipment placement.
 
 ## Create a new city
 
 1. Set up a Fabric profile for Minecraft Java Edition **1.20.1**. Development used Fabric Loader **0.16.14**. [Official Fabric installer](https://fabricmc.net/use/installer/)
-2. Download the JAR and place it in the `mods` folder of that profile's game directory. If you use an earlier version, replace its Strata City JAR with the new one. [Download Strata City 1.3.0-alpha.3](dist/strata-city-1.3.0-alpha.3.jar?raw=1)
+2. Download the JAR and place it in the `mods` folder of that profile's game directory. If you use an earlier version, replace its Strata City JAR with the new one. [Download Strata City 1.3.0-alpha.4](dist/strata-city-1.3.0-alpha.4.jar?raw=1)
 3. Launch Fabric and choose **Singleplayer → Create New World → World → World Type → Strata City / Tower Districts** (**階層都市・連絡塔と旧市街**). Seed **271828** is the example walk below.
 
-Saved cities keep their original generator, including their unexplored chunks. Create a fresh Tower Districts world for the continental plates, vehicle ramps and lifts. The new equipment also works in existing worlds.
+Saved cities retain their original generator for explored and unexplored chunks. Create a new **Tower Districts** world for the freight cages, damaged spiral roads, wash courts and memorial keepsakes.
 
-## Walk from the snowfield to the transfer tower
+## Walk the old quarter
 
-The walk starts on the eighth plate, near **(0, 1233, 214)**. Face north, toward decreasing Z. Cross the open apron and follow the avenue through the apartment district to the transfer tower. The supply chest at **(5, 1233, 8)** contains a two-seat Kettenkrad, a Type 38 infantry rifle, twelve cartridges and six field rations. Enable structure generation for the supply chest.
+In seed **271828**, start on the eighth plate near **(0, 1233, 214)**. Head north along the avenue, toward decreasing Z. Housing grows denser as the transfer tower comes into view. At **Z=66**, turn east. Follow the exposed supply pipe to a recessed basin at **(19, 1233, 66)**. You can fill a bucket at the rim. The roofed room behind it has a window and two worn armchairs. Use a chair to sit, and sneak to stand up. The side of the avenue, the block frontage and the weathered roof can vary with the seed. Wash courts occupy selected apartment lots on other plates too.
 
-Each plate extends continuously east–west through successive tower districts. From north to south a plate spans about **13,000 blocks at the bottom** and **5,960 at the top**. Weathering shifts the edges. Along the southern approach to each tower, stepped openings admit daylight and snow to lower streets. Housing clusters around the towers. Open decks and industrial works lie farther out. In natural weather, clear spells last 45–105 seconds and precipitation lasts 5½–9 minutes at normal tick speed. Terrain fog appears in falling snow outdoors. On clear days you can see to your render distance.
+Return to the avenue and continue north into the tower. The original lift doors are sealed. An opening on the east side of the old hall reaches a later, open-sided freight cage. With structure generation enabled, the depot chest at **(5, 1233, 8)** supplies a two-seat Kettenkrad, a rifle, cartridges and field rations.
 
-### Ride to the ninth plate
+- **Take the vehicle upstairs.** Use the Kettenkrad item on a clear floor and board it. Drive with forward/back and steer by looking. Approach the controls from the south along **Z=6**. From the driver's seat use the up control at **(12, 1233, 3)**. The vehicle and its riders travel together. The first stop is inside the ninth foundation at **Y=1369**. Use up again to reach the street at **Y=1393**. The down control is across from it at **X=16**. Pedestrians can use the same cage.
+- **Try the other ascent.** The next regional tower to the east is **1,280 blocks** away. Its road climbs around a hollow core. Five turns span one street-to-street rise. Between plates eight and nine a piece of the west straight is gone. From the approach near **(1220, 1313, −17)** the patched road swings west over the void and rejoins the original spiral farther south. Its surface rises in half-block steps.
+- **Visit the memorial.** Use `/locate structure stratacity:drawer_wall` to find a suitable seventh-layer site. Enter the foundation at **Y=1049** and approach the rows from their north aisles. Most panels are seized. An opening drawer can hold a chipped cup. The adjoining loading gallery and drainage route are original parts of the mod. [Episode 8](https://girls-last-tour.com/story/?ep=8) · [Author interview and manga artwork](https://nlab.itmedia.co.jp/cont/articles/3246024/)
 
-- **By road** — Use the Kettenkrad item on a clear floor, then use the vehicle to board. Drive with forward and back, and steer by looking in the direction of travel. The first rider drives and the second occupies the rear bench. From the south avenue at **(0, 1233, 22)** turn west onto the ramp. At **(−16, 1233, 22)** turn north. Five turns take you to the ninth street at **Y=1393**. Sneak to dismount. Sneak and use an empty vehicle to pack it up.
-- **By lift** — Enter the south door on foot. The two marked controls flank the shaft. Use the up or down arrow to board the moving cage. Each stop opens onto a street or the interior of a foundation. From the eighth street, two upward trips reach the ninth street via its interior landing at **Y=1369**.
-- **Supplies** — Use the rifle with cartridges in your inventory. Eating a field ration restores six hunger points. The vehicle and supplies have crafting recipes and appear in their corresponding creative tabs.
+The two tower types draw on the vehicle-carrying lift in episode 3 and the broken spiral in episode 8. The wash court combines the reuse of water infrastructure with the domestic scale of the apartment visit. The cup, district layouts and tower spacing are original designs. [Episode 3](https://girls-last-tour.com/story/?ep=3) · [Episode 5](https://girls-last-tour.com/story/?ep=5) · [Episode 8](https://girls-last-tour.com/story/?ep=8)
 
-Use `/locate structure stratacity:transfer_tower` to find a transfer tower or `/locate structure stratacity:drawer_wall` to find a suitable seventh-layer freight court. The tower's south galleries reach the inside of each plate. On a dedicated server the new level type is `stratacity:tower_districts`.
+Each plate runs continuously east–west. Across the ribbon, the lowest plate spans about **13,000 blocks** and the top spans about **5,960**. Stepped openings admit daylight and snow. In natural weather, clear spells last 45–105 seconds and precipitation lasts 5½–9 minutes at normal tick speed. Terrain fog appears in falling snow outdoors. On clear days you can see to your render distance.
 
 ## Shuumatsu script
 
@@ -60,7 +60,7 @@ The Y values below identify the **floor blocks of the tower landings**. Your fee
 | 8 | 1208 | 1232 | Rows of displays and control consoles |
 | 9 | 1368 | 1392 | Snow-covered inspection hatches |
 
-In this mod, layer 7 represents the elevation of Chito and Yuuri's location in episode 1 of *Girls' Last Tour*. The number and purposes of the six layers below it are original design choices informed by the series' pipes, water infrastructure, and maintenance passages.
+The prototype uses the seventh layer as the setting for an interior journey. The number of layers, their heights and the uses assigned to the lower six are original choices. Episode 1 follows a journey from an enclosed building into the open air. Its absolute elevation is unknown.
 
 ## Walk the pipe and crew-room loop
 
@@ -75,8 +75,8 @@ These **(X, Z)** coordinates refer to the tower at the origin. For another tower
 
 The nine-layer city's Overworld spans **Y=−64 to 1535**, a height of 1,600 blocks. Seas, sandy shores, and gravel terrain remain at ground level. Villages and strongholds do not generate. The Nether and the End use their normal generation settings.
 
-For a dedicated server, install the same JAR on a Fabric server for Minecraft 1.20.1. Set `level-type=stratacity:strata` in `server.properties` before creating a new world.
+For a dedicated server, install the same JAR on a Fabric server for Minecraft 1.20.1. Set `level-type=stratacity:tower_districts` in `server.properties` before creating the new city. The original nine-layer preset is still available as `stratacity:strata`.
 
 ## Build from source
 
-Use JDK 17. Run `gradlew.bat build` on Windows or `sh gradlew build` on macOS and Linux. The output is `build/libs/strata-city-1.3.0-alpha.3.jar`. The editable script translations are UTF-8 hiragana in `src/main/resources/resourcepacks/shuumatsu/assets`. Gradle maps the readings to the bundled bitmap font when it packages the JAR.
+Use JDK 17. Run `gradlew.bat build` on Windows or `sh gradlew build` on macOS and Linux. The output is `build/libs/strata-city-1.3.0-alpha.4.jar`. The editable script translations are UTF-8 hiragana in `src/main/resources/resourcepacks/shuumatsu/assets`. Gradle maps the readings to the bundled bitmap font when it packages the JAR.

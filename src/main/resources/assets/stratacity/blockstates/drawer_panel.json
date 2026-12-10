@@ -1,10 +1,7 @@
 {
-  "variants": {
-    "open=false": {
-      "model": "stratacity:block/drawer_closed"
-    },
-    "open=true": {
-      "model": "stratacity:block/drawer_open"
-    }
-  }
+  "multipart": [
+    { "when": { "open": "false" }, "apply": { "model": "stratacity:block/drawer_closed" } },
+    { "when": { "open": "true" }, "apply": { "model": "stratacity:block/drawer_open" } },
+    { "when": { "open": "true", "keepsake": "true" }, "apply": { "model": "stratacity:block/keepsake_cup" } }
+  ]
 }

@@ -38,8 +38,16 @@ public final class TransitRenderer<T extends Entity> extends EntityRenderer<T> {
             items.renderItem(vehicle, ModelTransformationMode.NONE, light, OverlayTexture.DEFAULT_UV,
                     matrices, vertices, entity.getWorld(), 0);
         } else {
+            boolean freight = entity.getType() == Expedition.FREIGHT_TYPE;
+            if (freight) matrices.scale(1.94F, 1.39F, 1.94F);
             girder(matrices, vertices, light, Blocks.WEATHERED_CUT_COPPER, -1.20F, 0, -1.20F, 2.4F, 0.20F, 2.4F);
-            girder(matrices, vertices, light, Blocks.POLISHED_DEEPSLATE, -1.20F, 2.48F, -1.20F, 2.4F, 0.16F, 2.4F);
+            if (freight) {
+                for (float z : new float[]{-1.20F, 1.04F})
+                    girder(matrices, vertices, light, Blocks.IRON_BLOCK, -1.20F, 2.48F, z, 2.4F, 0.14F, 0.16F);
+                girder(matrices, vertices, light, Blocks.POLISHED_DEEPSLATE, -.06F, 2.55F, -1.20F, .12F, .12F, 2.4F);
+            } else {
+                girder(matrices, vertices, light, Blocks.POLISHED_DEEPSLATE, -1.20F, 2.48F, -1.20F, 2.4F, 0.16F, 2.4F);
+            }
             for (float x : new float[]{-1.18F, 1.06F}) {
                 for (float z : new float[]{-1.18F, 1.06F})
                     girder(matrices, vertices, light, Blocks.IRON_BLOCK, x, 0.2F, z, 0.12F, 2.3F, 0.12F);
