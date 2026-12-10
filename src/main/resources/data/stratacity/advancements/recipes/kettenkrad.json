@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:minecart"
+            ]
+          }
+        ]
+      }
+    },
+    "unlocked": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "stratacity:kettenkrad"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ingredient",
+      "unlocked"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stratacity:kettenkrad"
+    ]
+  }
+}

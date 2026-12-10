@@ -1,0 +1,23 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"case":"minecraft:block/exposed_copper","rim":"minecraft:block/cut_copper","tip":"minecraft:block/stripped_dark_oak_log","particle":"minecraft:block/exposed_copper"},
+  "display": {"gui":{"rotation":[12,-30,-24],"translation":[0,0,0],"scale":[1,1,1]},"thirdperson_righthand":{"rotation":[0,0,0],"translation":[0,0,0],"scale":[0.55,0.55,0.55]}},
+  "elements": [
+    {
+      "name": "case", "from": [6,3,6], "to": [10,10,10],
+      "faces": {"north": {"uv":[1,1,15,15],"texture":"#case"}, "south": {"uv":[1,1,15,15],"texture":"#case"}, "east": {"uv":[1,1,15,15],"texture":"#case"}, "west": {"uv":[1,1,15,15],"texture":"#case"}, "up": {"uv":[1,1,15,15],"texture":"#case"}, "down": {"uv":[1,1,15,15],"texture":"#case"}}
+    },
+    {
+      "name": "rim", "from": [5.7,2,5.7], "to": [10.3,3,10.3],
+      "faces": {"north": {"uv":[1,1,15,15],"texture":"#rim"}, "south": {"uv":[1,1,15,15],"texture":"#rim"}, "east": {"uv":[1,1,15,15],"texture":"#rim"}, "west": {"uv":[1,1,15,15],"texture":"#rim"}, "up": {"uv":[1,1,15,15],"texture":"#rim"}, "down": {"uv":[1,1,15,15],"texture":"#rim"}}
+    },
+    {
+      "name": "cap", "from": [6.7,10,6.7], "to": [9.3,13,9.3],
+      "faces": {"north": {"uv":[1,1,15,15],"texture":"#tip"}, "south": {"uv":[1,1,15,15],"texture":"#tip"}, "east": {"uv":[1,1,15,15],"texture":"#tip"}, "west": {"uv":[1,1,15,15],"texture":"#tip"}, "up": {"uv":[1,1,15,15],"texture":"#tip"}, "down": {"uv":[1,1,15,15],"texture":"#tip"}}
+    },
+    {
+      "name": "end", "from": [7.35,13,7.35], "to": [8.65,14.3,8.65],
+      "faces": {"north": {"uv":[1,1,15,15],"texture":"#tip"}, "south": {"uv":[1,1,15,15],"texture":"#tip"}, "east": {"uv":[1,1,15,15],"texture":"#tip"}, "west": {"uv":[1,1,15,15],"texture":"#tip"}, "up": {"uv":[1,1,15,15],"texture":"#tip"}, "down": {"uv":[1,1,15,15],"texture":"#tip"}}
+    }
+  ]
+}

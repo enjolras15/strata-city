@@ -42,20 +42,27 @@ final class PlateCity {
     }
 
     static void column(long seed, int x, int z, Material[] out) {
+        column(seed, x, z, out, false);
+    }
+
+    static void column(long seed, int x, int z, Material[] out, boolean continental) {
         int dx = local(x), dz = local(z);
         int d = distance(dx, dz);
-        int coast = d + (int) Math.round(terrainNoise(seed ^ 0x8badL, x, z, 70) * Math.min(14, Math.abs(dx) / 2));
+        int coast = continental ? ContinentalCity.crossSection(seed, x, z)
+            : d + (int) Math.round(terrainNoise(seed ^ 0x8badL, x, z, 70) * Math.min(14, Math.abs(dx) / 2));
+        int well = continental ? ContinentalCity.wellDistance(seed, x, z, dx, dz) : Integer.MAX_VALUE;
         int last = LEVELS - 1;
-        while (last >= 0 && coast > radius(last)) last--;
+        while (last >= 0 && margin(last, coast, well, continental) < 0) last--;
         boolean tower = Math.abs(dx) < 128 && Math.abs(dz) < 128;
-        regionalSupports(seed, x, z, last, tower, out);
-        if (last < 0 || dx * dx + dz * dz <= 17 * 17) return;
+        regionalSupports(seed, x, z, last, tower && !continental, out);
+        if (last < 0 || !continental && dx * dx + dz * dz <= 17 * 17) return;
 
         long citySeed = hash(seed, x - dx, z - dz);
         long weathering = hash(seed, x >> 3, z >> 3);
+        int towerTop = continental && tower ? ContinentalCity.towerTop(seed, x - dx, z - dz) : -1;
         for (int level = 0; level <= last; level++) {
             int top = deck(level);
-            int margin = radius(level) - coast;
+            int margin = margin(level, coast, well, continental);
             int fracture = fracture(seed, dx, dz, level, margin, x, z);
             if (fracture < -2) continue;
             foundation(out, dx, dz, top, margin, fracture, weathering);
@@ -68,14 +75,21 @@ final class PlateCity {
                 if (Math.floorMod(dx, 83) == 19 && Math.floorMod(dz, 79) <= 2) {
                     fill(out, top + 1, top + 2, EXPOSED_CUT_COPPER);
                 }
-            } else if (d > 26 && !serviceYard(dx, dz, level)) {
+            } else if (d > 26 && !serviceYard(dx, dz, level)
+                    && !(level <= towerTop && TransferTower.inYard(dx, dz))) {
                 if (district == District.HOUSING) housing(out, citySeed, dx, dz, level, top);
                 else works(out, citySeed, dx, dz, level, top);
             }
         }
         if (dx >= -2 && dx <= 84 && dz >= -20 && dz <= 50) {
-            City.regionalGalleries(seed, x, z, dx, dz, last, out);
+            City.regionalGalleries(seed, x, z, dx, dz, continental ? Math.min(last, towerTop) : last, out);
         }
+        if (towerTop >= 0 && TransferTower.inYard(dx, dz)) TransferTower.draw(out, dx, dz, towerTop);
+    }
+
+    private static int margin(int level, int coast, int well, boolean continental) {
+        return continental ? Math.min(ContinentalCity.halfWidth(level) - coast,
+                well - ContinentalCity.wellRadius(level)) : radius(level) - coast;
     }
 
     private static boolean serviceYard(int dx, int dz, int level) {

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "stratacity:block/lift_down"
+    }
+  }
+}

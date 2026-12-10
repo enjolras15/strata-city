@@ -8,6 +8,11 @@ import net.minecraft.client.render.CameraSubmersionType;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffects;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.world.Heightmap;
+import net.minecraft.world.World;
+import net.minecraft.world.biome.Biome;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -25,10 +30,13 @@ abstract class CityFogMixin {
         if (entity instanceof LivingEntity living
                 && (living.hasStatusEffect(StatusEffects.BLINDNESS) || living.hasStatusEffect(StatusEffects.DARKNESS))) return;
 
-        // Leave foreground materials crisp; let distant piers and faﾃｧades dissolve into the biome fog.
-        float end = Math.min(RenderSystem.getShaderFogEnd(), Math.min(distance, 310.0F));
-        float start = Math.min(RenderSystem.getShaderFogStart(), Math.min(44.0F, end * 0.18F));
-        RenderSystem.setShaderFogStart(start);
-        RenderSystem.setShaderFogEnd(end);
+        World world = entity.getWorld();
+        BlockPos eye = camera.getBlockPos();
+        float snow = world.getRainGradient(tickDelta);
+        if (snow > 0 && (!world.isChunkLoaded(eye) || world.getBiome(eye).value().getPrecipitation(eye) != Biome.Precipitation.SNOW
+                || eye.getY() < world.getTopY(Heightmap.Type.MOTION_BLOCKING, eye.getX(), eye.getZ()))) snow = 0;
+        // Clear air reaches beyond the farthest drawn corner. Snow softens the distant skyline.
+        RenderSystem.setShaderFogStart(distance * MathHelper.lerp(snow, 2.0F, 0.58F));
+        RenderSystem.setShaderFogEnd(distance * MathHelper.lerp(snow, 2.1F, 1.12F));
     }
 }

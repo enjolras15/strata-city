@@ -11,8 +11,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(ServerWorld.class)
 abstract class CityWeatherMixin {
-    @Unique private static final IntProvider CITY_CLEAR = UniformIntProvider.create(2400, 6000);
-    @Unique private static final IntProvider CITY_SNOW = UniformIntProvider.create(4800, 9600);
+    @Unique private static final IntProvider CITY_CLEAR = UniformIntProvider.create(900, 2100);
+    @Unique private static final IntProvider CITY_SNOW = UniformIntProvider.create(6600, 10800);
 
     @Unique private boolean usesCityWeather() {
         ServerWorld world = (ServerWorld) (Object) this;

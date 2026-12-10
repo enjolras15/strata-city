@@ -18,6 +18,7 @@ public final class CityAccessCheck {
         ServiceAccessCheck.run();
         DrawerCourtCheck.run();
         PlateCityCheck.run();
+        ContinentalCityCheck.run();
         ScriptLanguageCheck.run();
     }
 

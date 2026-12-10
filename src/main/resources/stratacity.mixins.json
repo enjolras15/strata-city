@@ -3,7 +3,7 @@
   "minVersion": "0.8",
   "package": "city.strata.mixin",
   "compatibilityLevel": "JAVA_17",
-  "mixins": ["BlocksMixin", "ItemsMixin", "ItemGroupMixin", "ChunkGeneratorsMixin", "BiomeSourcesMixin", "CityWeatherMixin", "CitySpawnMixin", "LandmarkRegistryMixin"],
-  "client": ["CityFogMixin", "CityCloudsMixin", "ScriptLanguageLabelMixin", "CreativeSearchMixin"],
+  "mixins": ["BlocksMixin", "ItemsMixin", "ItemGroupMixin", "ChunkGeneratorsMixin", "BiomeSourcesMixin", "CityWeatherMixin", "CitySpawnMixin", "LandmarkRegistryMixin", "TransitSchemaMixin"],
+  "client": ["CityFogMixin", "CityCloudsMixin", "ScriptLanguageLabelMixin", "CreativeSearchMixin", "TransitRenderersMixin"],
   "injectors": { "defaultRequire": 1 }
 }

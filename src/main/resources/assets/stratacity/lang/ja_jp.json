@@ -10,5 +10,16 @@
   "generator.stratacity.drawer_court": "引き出し壁・破断あり",
   "generator.stratacity.drawer_court_intact": "引き出し壁・破断なし",
   "generator.stratacity.drawer_court_plain": "荷受け床・破断あり",
-  "block.stratacity.drawer_panel": "引き出し壁"
+  "block.stratacity.drawer_panel": "引き出し壁",
+  "block.stratacity.lift_up": "昇降機の上りボタン",
+  "block.stratacity.lift_down": "昇降機の下りボタン",
+  "entity.stratacity.lift_car": "連絡塔の昇降機",
+  "entity.stratacity.kettenkrad": "ケッテンクラート",
+  "item.stratacity.kettenkrad": "ケッテンクラート",
+  "item.stratacity.type_38": "三八式歩兵銃",
+  "item.stratacity.cartridge": "銃弾",
+  "entity.stratacity.cartridge": "銃弾",
+  "item.stratacity.ration": "レーション",
+  "message.stratacity.lift_arrived": "乗り場 Y %s に到着",
+  "message.stratacity.lift_unavailable": "昇降路か乗り場が使用できません"
 }

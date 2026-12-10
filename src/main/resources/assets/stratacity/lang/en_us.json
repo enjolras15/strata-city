@@ -10,5 +10,16 @@
   "generator.stratacity.drawer_court": "Drawer Court / Fracture",
   "generator.stratacity.drawer_court_intact": "Drawer Court / Intact deck",
   "generator.stratacity.drawer_court_plain": "Loading Court / Fracture",
-  "block.stratacity.drawer_panel": "Drawer panel"
+  "block.stratacity.drawer_panel": "Drawer panel",
+  "block.stratacity.lift_up": "Lift control (up)",
+  "block.stratacity.lift_down": "Lift control (down)",
+  "entity.stratacity.lift_car": "Transfer lift",
+  "entity.stratacity.kettenkrad": "Kettenkrad",
+  "item.stratacity.kettenkrad": "Kettenkrad",
+  "item.stratacity.type_38": "Type 38 Infantry Rifle",
+  "item.stratacity.cartridge": "Cartridge",
+  "entity.stratacity.cartridge": "Cartridge",
+  "item.stratacity.ration": "Field Ration",
+  "message.stratacity.lift_arrived": "Landing Y %s",
+  "message.stratacity.lift_unavailable": "The liftway or landing is unavailable."
 }

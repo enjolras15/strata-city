@@ -10,5 +10,16 @@
   "biome.stratacity.terraces": "かいがんのいこう",
   "structure.stratacity.transfer_tower": "れんらくとう",
   "structure.stratacity.drawer_wall": "ひきだしかべ",
-  "block.stratacity.drawer_panel": "ひきだしかべ"
+  "block.stratacity.drawer_panel": "ひきだしかべ",
+  "block.stratacity.lift_up": "しょうこうきののぼりぼたん",
+  "block.stratacity.lift_down": "しょうこうきのくだりぼたん",
+  "entity.stratacity.lift_car": "れんらくとうのしょうこうき",
+  "entity.stratacity.kettenkrad": "けってんくらーと",
+  "item.stratacity.kettenkrad": "けってんくらーと",
+  "item.stratacity.type_38": "さんぱちしきほへいじゅう",
+  "item.stratacity.cartridge": "じゅうだん",
+  "entity.stratacity.cartridge": "じゅうだん",
+  "item.stratacity.ration": "れーしょん",
+  "message.stratacity.lift_arrived": "のりば Y %s についた",
+  "message.stratacity.lift_unavailable": "しょうこうきがつかえない"
 }

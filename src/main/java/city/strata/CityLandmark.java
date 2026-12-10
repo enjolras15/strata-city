@@ -49,11 +49,13 @@ public final class CityLandmark extends Structure {
         int x = context.chunkPos().getStartX(), z = context.chunkPos().getStartZ();
         if (PlateCity.local(x) != 0 || PlateCity.local(z) != 0) return Optional.empty();
         long seed = CityChunkGenerator.layoutSeed(context.noiseConfig());
+        int summit = city.usesContinentalPlates() ? ContinentalCity.towerTop(seed, x, z) : 8;
+        if (summit < (wall ? 6 : 0)) return Optional.empty();
         DrawerCourt court = wall ? City.wallSite(seed, x, z) : null;
         if (wall && court == null) return Optional.empty();
         int floor = PlateCity.deck(6) - 24;
         BlockBox box = wall ? new BlockBox(x + 4, floor - 4, z + 18, x + 84, floor + 14, z + court.lane() + 15)
-            : new BlockBox(x - 17, 8, z - 17, x + 17, PlateCity.deck(8) + 16, z + 17);
+            : new BlockBox(x - 17, 8, z - 17, x + 17, PlateCity.deck(summit) + 16, z + 17);
         BlockPos entrance = wall ? new BlockPos(x + 13, floor + 1, z + court.lane() + 2)
             : new BlockPos(x, PlateCity.deck(0) + 1, z + 16);
         return Optional.of(new StructurePosition(entrance, pieces -> pieces.addPiece(new Fittings(box, x, z, wall, seed))));
@@ -83,14 +85,21 @@ public final class CityLandmark extends Structure {
         @Override public void generate(StructureWorldAccess world, StructureAccessor accessor, ChunkGenerator generator,
                 Random random, BlockBox clip, ChunkPos chunk, BlockPos pivot) {
             if (!wall) {
-                for (int i = 0; i < PlateCity.LEVELS; i++) {
+                int summit = generator instanceof CityChunkGenerator city && city.usesContinentalPlates()
+                    ? ContinentalCity.towerTop(seed, x, z) : 8;
+                for (int i = 0; i <= summit; i++) {
                     int top = PlateCity.deck(i);
                     for (int floor : new int[]{top - 24, top}) {
                         place(world, clip, x - 3, floor + 4, z + 16, Blocks.SEA_LANTERN.getDefaultState());
                         place(world, clip, x + 3, floor + 4, z + 16, Blocks.EXPOSED_CUT_COPPER.getDefaultState());
                     }
                 }
-                int roof = PlateCity.deck(8) + 9;
+                int roof = PlateCity.deck(summit) + 9;
+                if (generator instanceof CityChunkGenerator city && city.usesContinentalPlates()) {
+                    BlockPos store = new BlockPos(x + 5, PlateCity.deck(Math.min(7, summit)) + 1, z + 8);
+                    addChest(world, clip, random, store, new Identifier("stratacity", "chests/transfer_depot"),
+                            Blocks.CHEST.getDefaultState());
+                }
                 for (int y = roof + 1; y <= roof + 6; y++) place(world, clip, x + 5, y, z, Blocks.IRON_BARS.getDefaultState());
                 place(world, clip, x + 5, roof + 7, z, Blocks.LIGHTNING_ROD.getDefaultState());
                 return;

@@ -1,6 +1,7 @@
 package city.strata.mixin;
 
 import city.strata.DrawerBlocks;
+import city.strata.Expedition;
 import net.minecraft.item.Items;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -12,5 +13,6 @@ abstract class ItemsMixin {
     @Inject(method = "<clinit>", at = @At("TAIL"))
     private static void registerPanelItem(CallbackInfo callback) {
         DrawerBlocks.registerItem();
+        Expedition.registerItems();
     }
 }

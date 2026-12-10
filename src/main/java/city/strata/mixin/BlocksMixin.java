@@ -1,6 +1,10 @@
 package city.strata.mixin;
 
 import city.strata.DrawerBlocks;
+import city.strata.LiftControlBlock;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.util.Identifier;
 import net.minecraft.block.Blocks;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
@@ -16,5 +20,7 @@ abstract class BlocksMixin {
         opcode = Opcodes.PUTSTATIC, shift = At.Shift.AFTER))
     private static void registerDrawer(CallbackInfo callback) {
         DrawerBlocks.register();
+        Registry.register(Registries.BLOCK, new Identifier("stratacity", "lift_up"), LiftControlBlock.UP);
+        Registry.register(Registries.BLOCK, new Identifier("stratacity", "lift_down"), LiftControlBlock.DOWN);
     }
 }

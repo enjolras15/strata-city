@@ -1,0 +1,23 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"bread":"minecraft:block/stripped_oak_log","paper":"minecraft:block/sandstone_top","ink":"minecraft:block/brown_terracotta","edge":"minecraft:block/sandstone_top","particle":"minecraft:block/stripped_oak_log"},
+  "display": {"gui":{"rotation":[28,32,-12],"translation":[0,0,0],"scale":[1,1,1]},"thirdperson_righthand":{"rotation":[0,0,0],"translation":[0,0,0],"scale":[0.6,0.6,0.6]}},
+  "elements": [
+    {
+      "name": "pressed biscuit", "from": [2,4,3], "to": [14,10,13],
+      "faces": {"north": {"uv":[1,1,15,15],"texture":"#bread"}, "south": {"uv":[1,1,15,15],"texture":"#bread"}, "east": {"uv":[1,1,15,15],"texture":"#bread"}, "west": {"uv":[1,1,15,15],"texture":"#bread"}, "up": {"uv":[1,1,15,15],"texture":"#bread"}, "down": {"uv":[1,1,15,15],"texture":"#bread"}}
+    },
+    {
+      "name": "paper band", "from": [6,3.8,2.8], "to": [11,10.2,13.2],
+      "faces": {"north": {"uv":[1,1,15,15],"texture":"#paper"}, "south": {"uv":[1,1,15,15],"texture":"#paper"}, "east": {"uv":[1,1,15,15],"texture":"#paper"}, "west": {"uv":[1,1,15,15],"texture":"#paper"}, "up": {"uv":[1,1,15,15],"texture":"#paper"}, "down": {"uv":[1,1,15,15],"texture":"#paper"}}
+    },
+    {
+      "name": "stamp", "from": [7,10.21,6], "to": [10,10.35,10],
+      "faces": {"north": {"uv":[1,1,15,15],"texture":"#ink"}, "south": {"uv":[1,1,15,15],"texture":"#ink"}, "east": {"uv":[1,1,15,15],"texture":"#ink"}, "west": {"uv":[1,1,15,15],"texture":"#ink"}, "up": {"uv":[1,1,15,15],"texture":"#ink"}, "down": {"uv":[1,1,15,15],"texture":"#ink"}}
+    },
+    {
+      "name": "crease", "from": [2.5,10,4], "to": [4.8,10.2,12],
+      "faces": {"north": {"uv":[1,1,15,15],"texture":"#edge"}, "south": {"uv":[1,1,15,15],"texture":"#edge"}, "east": {"uv":[1,1,15,15],"texture":"#edge"}, "west": {"uv":[1,1,15,15],"texture":"#edge"}, "up": {"uv":[1,1,15,15],"texture":"#edge"}, "down": {"uv":[1,1,15,15],"texture":"#edge"}}
+    }
+  ]
+}
