@@ -17,6 +17,7 @@ public final class DistrictBiomeSource extends BiomeSource {
     ).apply(i, DistrictBiomeSource::new));
 
     private final RegistryEntry<Biome> coast, housing, works, snowfield;
+    private volatile Long networkSeed;
 
     private DistrictBiomeSource(RegistryEntry<Biome> coast, RegistryEntry<Biome> housing,
                                 RegistryEntry<Biome> works, RegistryEntry<Biome> snowfield) {
@@ -29,9 +30,20 @@ public final class DistrictBiomeSource extends BiomeSource {
     @Override protected Codec<? extends BiomeSource> getCodec() { return CODEC; }
     @Override protected Stream<RegistryEntry<Biome>> biomeStream() { return Stream.of(coast, housing, works, snowfield); }
 
+    DistrictBiomeSource forNewWorld() {
+        return new DistrictBiomeSource(coast, housing, works, snowfield);
+    }
+
+    void useTowerNetwork(long seed) { networkSeed = seed; }
+
     @Override
     public RegistryEntry<Biome> getBiome(int x, int y, int z, MultiNoiseUtil.MultiNoiseSampler sampler) {
-        return switch (PlateCity.district(x * 4, y * 4, z * 4)) {
+        int px = x * 4, py = y * 4, pz = z * 4;
+        Long seed = networkSeed;
+        int level = Math.min(PlateCity.LEVELS - 1, (py - 68) / 160);
+        PlateCity.District district = seed == null || py < 68 ? PlateCity.district(px, py, pz)
+            : TowerNetwork.at(seed, px, pz).district(level, px, pz);
+        return switch (district) {
             case COAST -> coast;
             case HOUSING -> housing;
             case WORKS -> works;

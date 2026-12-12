@@ -47,8 +47,16 @@ public final class CityLandmark extends Structure {
     @Override protected Optional<StructurePosition> getStructurePosition(Context context) {
         if (!(context.chunkGenerator() instanceof CityChunkGenerator city) || !city.usesTowerDistricts()) return Optional.empty();
         int x = context.chunkPos().getStartX(), z = context.chunkPos().getStartZ();
-        if (PlateCity.local(x) != 0 || PlateCity.local(z) != 0) return Optional.empty();
         long seed = CityChunkGenerator.layoutSeed(context.noiseConfig());
+        if (!wall && city.hasStaggeredTowers()) {
+            TowerNetwork.Tower link = TowerNetwork.at(seed, x, z).atFooting(x, z);
+            if (link == null) return Optional.empty();
+            int west = link.kind() == TransferTower.Kind.SPIRAL ? 79 : 9;
+            BlockBox box = new BlockBox(x - west, link.bottom() - 1, z - 29, x + 20, link.top() + 16, z + 29);
+            BlockPos entrance = new BlockPos(x, link.top() + 1, z + 16);
+            return Optional.of(new StructurePosition(entrance, pieces -> pieces.addPiece(new Fittings(box, x, z, false, seed))));
+        }
+        if (PlateCity.local(x) != 0 || PlateCity.local(z) != 0) return Optional.empty();
         int summit = city.usesContinentalPlates() ? ContinentalCity.towerTop(seed, x, z) : 8;
         if (summit < (wall ? 6 : 0)) return Optional.empty();
         DrawerCourt court = wall ? City.wallSite(seed, x, z) : null;
@@ -85,17 +93,24 @@ public final class CityLandmark extends Structure {
         @Override public void generate(StructureWorldAccess world, StructureAccessor accessor, ChunkGenerator generator,
                 Random random, BlockBox clip, ChunkPos chunk, BlockPos pivot) {
             if (!wall) {
-                int summit = generator instanceof CityChunkGenerator city && city.usesContinentalPlates()
-                    ? ContinentalCity.towerTop(seed, x, z) : 8;
-                for (int i = 0; i <= summit; i++) {
-                    int top = PlateCity.deck(i);
-                    for (int floor : new int[]{top - 24, top}) {
-                        place(world, clip, x - 3, floor + 4, z + 16, Blocks.SEA_LANTERN.getDefaultState());
-                        place(world, clip, x + 3, floor + 4, z + 16, Blocks.EXPOSED_CUT_COPPER.getDefaultState());
+                if (!(generator instanceof CityChunkGenerator city)) return;
+                int summit;
+                if (city.hasStaggeredTowers()) {
+                    TowerNetwork.Tower link = TowerNetwork.at(seed, x, z).atFooting(x, z);
+                    if (link == null) return;
+                    summit = link.upper();
+                    gate(world, clip, link.bottom());
+                    gate(world, clip, link.top() - 24);
+                    gate(world, clip, link.top());
+                } else {
+                    summit = city.usesContinentalPlates() ? ContinentalCity.towerTop(seed, x, z) : 8;
+                    for (int i = 0; i <= summit; i++) {
+                        lights(world, clip, PlateCity.deck(i) - 24);
+                        lights(world, clip, PlateCity.deck(i));
                     }
                 }
                 int roof = PlateCity.deck(summit) + 9;
-                if (generator instanceof CityChunkGenerator city && city.usesContinentalPlates()) {
+                if (city.usesContinentalPlates()) {
                     BlockPos store = new BlockPos(x + 5, PlateCity.deck(Math.min(7, summit)) + 1, z + 8);
                     addChest(world, clip, random, store, new Identifier("stratacity", "chests/transfer_depot"),
                             Blocks.CHEST.getDefaultState());
@@ -125,6 +140,20 @@ public final class CityLandmark extends Structure {
                     place(world, clip, x + u, floor + height + 1, wz, Blocks.POLISHED_ANDESITE.getDefaultState());
                 }
             }
+        }
+
+        private void gate(StructureWorldAccess world, BlockBox clip, int floor) {
+            for (int side : new int[]{-4, 4}) {
+                for (int y = 1; y <= 3; y++)
+                    place(world, clip, x + side, floor + y, z + 16, Blocks.POLISHED_BASALT.getDefaultState());
+                place(world, clip, x + side, floor + 4, z + 16, Blocks.SEA_LANTERN.getDefaultState());
+                place(world, clip, x + side, floor + 5, z + 16, Blocks.EXPOSED_CUT_COPPER.getDefaultState());
+            }
+        }
+
+        private void lights(StructureWorldAccess world, BlockBox clip, int floor) {
+            place(world, clip, x - 3, floor + 4, z + 16, Blocks.SEA_LANTERN.getDefaultState());
+            place(world, clip, x + 3, floor + 4, z + 16, Blocks.EXPOSED_CUT_COPPER.getDefaultState());
         }
 
         private static void place(StructureWorldAccess world, BlockBox clip, int x, int y, int z, BlockState state) {

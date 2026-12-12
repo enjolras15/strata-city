@@ -8,7 +8,7 @@ final class PlateCity {
     static final int PERIOD = 1280;
     static final int LEVELS = 9;
     enum District { COAST, HOUSING, WORKS, SNOWFIELD }
-    enum Plan { PLATES, CONTINENTAL, OLD_QUARTERS }
+    enum Plan { PLATES, CONTINENTAL, OLD_QUARTERS, STAGGERED }
 
     private PlateCity() {}
 
@@ -61,6 +61,7 @@ final class PlateCity {
 
         long citySeed = hash(seed, x - dx, z - dz);
         long weathering = hash(seed, x >> 3, z >> 3);
+        TowerNetwork network = plan == Plan.STAGGERED ? TowerNetwork.at(seed, x, z) : null;
         int towerTop = continental && tower ? ContinentalCity.towerTop(seed, x - dx, z - dz) : -1;
         TransferTower.Kind towerKind = plan == Plan.OLD_QUARTERS
             ? TransferTower.kind(seed, x - dx, z - dz) : TransferTower.Kind.LEGACY;
@@ -72,6 +73,10 @@ final class PlateCity {
             foundation(out, dx, dz, top, margin, fracture, weathering);
             if (fracture <= 1 || margin < 3) continue;
 
+            if (network != null) {
+                streetQuarter(out, network, seed, x, z, level, last, weathering);
+                continue;
+            }
             District district = district(x, top, z);
             if (plan == Plan.OLD_QUARTERS && level <= towerTop
                     && WashCourt.draw(out, citySeed, dx, dz, level, top)) continue;
@@ -90,9 +95,36 @@ final class PlateCity {
         if (dx >= -2 && dx <= 84 && dz >= -20 && dz <= 50) {
             City.regionalGalleries(seed, x, z, dx, dz, continental ? Math.min(last, towerTop) : last, out);
         }
-        if (towerTop >= 0) {
+        if (network != null) {
+            network.draw(out, x, z);
+        } else if (towerTop >= 0) {
             if (TransferTower.inYard(dx, dz, towerKind)) TransferTower.draw(out, dx, dz, towerTop, towerKind);
             if (towerKind == TransferTower.Kind.FREIGHT) TransferTower.freightLanding(out, dx, dz, towerTop);
+        }
+    }
+
+    private static void streetQuarter(Material[] out, TowerNetwork network, long seed, int x, int z,
+                                      int level, int last, long wear) {
+        int top = deck(level);
+        TowerNetwork.Tower hub = network.closest(level, x, z);
+        if (hub == null) {
+            if (level == last && (wear & 15) < 11) set(out, top + 1, SNOW);
+            return;
+        }
+        int dx = x - hub.x(), dz = z - hub.z();
+        if (hub.distance(x, z) <= 26 || TransferTower.inYard(dx, dz, hub.kind())
+                || serviceYard(local(x), local(z), level)) return;
+        long districtSeed = hash(seed, hub.x(), hub.z());
+        if (WashCourt.draw(out, districtSeed, dx, dz, level, top)) return;
+        switch (network.district(level, x, z)) {
+            case HOUSING -> housing(out, districtSeed, dx, dz, level, top);
+            case WORKS -> works(out, districtSeed, dx, dz, level, top);
+            case SNOWFIELD -> {
+                if (level == last && Math.abs(dx) > 4 && (wear & 15) < 11) set(out, top + 1, SNOW);
+                if (Math.floorMod(dx, 83) == 19 && Math.floorMod(dz, 79) <= 2)
+                    fill(out, top + 1, top + 2, EXPOSED_CUT_COPPER);
+            }
+            default -> throw new IllegalStateException("Unexpected coastal district on a plate");
         }
     }
 

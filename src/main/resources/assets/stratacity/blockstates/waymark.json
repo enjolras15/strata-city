@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "stratacity:block/waymark" },
+    "facing=east": { "model": "stratacity:block/waymark", "y": 90 },
+    "facing=south": { "model": "stratacity:block/waymark", "y": 180 },
+    "facing=west": { "model": "stratacity:block/waymark", "y": 270 }
+  }
+}

@@ -2,7 +2,7 @@ package city.strata;
 
 /** Each ribbon has a continuous east-west spine. Tower spacing is independent of the plate edge. */
 final class ContinentalCity {
-    private static final int REGION = 15360;
+    static final int REGION = 15360;
 
     private ContinentalCity() {}
 

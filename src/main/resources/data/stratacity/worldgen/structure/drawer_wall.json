@@ -2,7 +2,8 @@
   "type": "stratacity:landmark",
   "biomes": [
     "stratacity:housing",
-    "stratacity:works"
+    "stratacity:works",
+    "stratacity:snowfield"
   ],
   "step": "surface_structures",
   "spawn_overrides": {},

@@ -16,6 +16,7 @@ import net.minecraft.world.World;
 
 public final class KettenkradEntity extends TransitEntity {
     private double speed;
+    private float travel, lastTravel, steer, lastSteer;
 
     public KettenkradEntity(EntityType<?> type, World world) {
         super(type, world);
@@ -23,8 +24,20 @@ public final class KettenkradEntity extends TransitEntity {
     }
 
     @Override public void tick() {
+        double x = getX(), z = getZ();
+        float yawBefore = getYaw();
         super.tick();
-        if (getWorld().isClient) return;
+        if (getWorld().isClient) {
+            lastTravel = travel;
+            lastSteer = steer;
+            double yaw = Math.toRadians(getYaw());
+            double forward = (getZ() - z) * Math.cos(yaw) - (getX() - x) * Math.sin(yaw);
+            // Teleports at a lift landing must not spin up the tracks.
+            if (!hasVehicle() && Math.abs(forward) < 1) travel += (float) forward * 16;
+            float turn = MathHelper.wrapDegrees(yawBefore - getYaw());
+            steer += (MathHelper.clamp(turn * .055F, -.48F, .48F) - steer) * .5F;
+            return;
+        }
         if (hasVehicle()) {
             speed = 0;
             setVelocity(Vec3d.ZERO);
@@ -47,6 +60,9 @@ public final class KettenkradEntity extends TransitEntity {
         if (horizontalCollision) speed *= 0.65;
         if (speed != 0 && age % 12 == 0 && isOnGround()) playSound(SoundEvents.BLOCK_CHAIN_STEP, 0.33F, 0.7F);
     }
+
+    float trackTravel(float tickDelta) { return MathHelper.lerp(tickDelta, lastTravel, travel); }
+    float steering(float tickDelta) { return MathHelper.lerp(tickDelta, lastSteer, steer); }
 
     @Override public boolean canHit() { return !isRemoved(); }
     @Override public boolean isCollidable() { return !isRemoved(); }
@@ -75,6 +91,8 @@ public final class KettenkradEntity extends TransitEntity {
     @Override protected void updatePassengerPosition(Entity passenger, PositionUpdater updater) {
         boolean rear = passenger != getFirstPassenger();
         double offset = rear ? -0.87 : 0.05, yaw = Math.toRadians(getYaw());
+        // The rider's torso follows the saddle while their view remains free to look around.
+        passenger.setBodyYaw(getYaw());
         updater.accept(passenger, getX() - Math.sin(yaw) * offset,
                 getY() + (rear ? 0.88 : 0.98) + passenger.getHeightOffset(), getZ() + Math.cos(yaw) * offset);
     }

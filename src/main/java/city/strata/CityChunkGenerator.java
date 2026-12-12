@@ -13,6 +13,8 @@ import net.minecraft.block.LadderBlock;
 import net.minecraft.block.StairsBlock;
 import net.minecraft.registry.DynamicRegistryManager;
 import net.minecraft.registry.Registries;
+import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.structure.StructureSet;
 import net.minecraft.structure.StructureTemplateManager;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
@@ -45,7 +47,8 @@ public final class CityChunkGenerator extends ChunkGenerator {
         DRAWER_COURT_PLAIN("drawer_court_plain", 1600, (seed, x, z, out) -> City.column(seed, x, z, out, false, true)),
         TOWER_DISTRICTS("tower_districts", 1600, PlateCity::column),
         CONTINENTAL("continental", 1600, ContinentalCity::column),
-        OLD_QUARTERS("old_quarters", 1600, (seed, x, z, out) -> PlateCity.column(seed, x, z, out, PlateCity.Plan.OLD_QUARTERS));
+        OLD_QUARTERS("old_quarters", 1600, (seed, x, z, out) -> PlateCity.column(seed, x, z, out, PlateCity.Plan.OLD_QUARTERS)),
+        STAGGERED("staggered_towers", 1600, (seed, x, z, out) -> PlateCity.column(seed, x, z, out, PlateCity.Plan.STAGGERED));
 
         public final Identifier id;
         public final Codec<CityChunkGenerator> codec;
@@ -73,7 +76,8 @@ public final class CityChunkGenerator extends ChunkGenerator {
     private final Layout layout;
 
     private CityChunkGenerator(BiomeSource biomeSource, Layout layout) {
-        super(biomeSource);
+        super(layout == Layout.STAGGERED && biomeSource instanceof DistrictBiomeSource districts
+            ? districts.forNewWorld() : biomeSource);
         this.layout = layout;
     }
 
@@ -90,7 +94,19 @@ public final class CityChunkGenerator extends ChunkGenerator {
     }
 
     boolean usesOldQuarters() {
-        return layout == Layout.OLD_QUARTERS;
+        return layout == Layout.OLD_QUARTERS || hasStaggeredTowers();
+    }
+
+    boolean hasStaggeredTowers() {
+        return layout == Layout.STAGGERED;
+    }
+
+    @Override public StructurePlacementCalculator createStructurePlacementCalculator(
+            RegistryWrapper<StructureSet> structureSets, NoiseConfig config, long seed) {
+        // The game supplies the world seed here, before either biome sampling or structure placement.
+        if (hasStaggeredTowers() && biomeSource instanceof DistrictBiomeSource districts)
+            districts.useTowerNetwork(layoutSeed(config));
+        return super.createStructurePlacementCalculator(structureSets, config, seed);
     }
 
     private static BlockState[] createPalette() {
@@ -100,6 +116,9 @@ public final class CityChunkGenerator extends ChunkGenerator {
             if (material == Material.DRAWER_CLOSED || material == Material.DRAWER_OPENABLE) {
                 states[material.ordinal()] = DrawerBlocks.PANEL.getDefaultState()
                     .with(DrawerPanelBlock.MOVABLE, material == Material.DRAWER_OPENABLE);
+            } else if (material.name().startsWith("WAY_")) {
+                Direction arrow = Direction.valueOf(material.name().substring(4));
+                states[material.ordinal()] = WaymarkBlock.PLATE.getDefaultState().with(WaymarkBlock.FACING, arrow);
             } else if (material == Material.REST_SEAT) {
                 states[material.ordinal()] = RestSeatBlock.CHAIR.getDefaultState();
             } else if (material == Material.FREIGHT_UP || material == Material.FREIGHT_DOWN) {

@@ -20,6 +20,7 @@ public final class CityAccessCheck {
         PlateCityCheck.run();
         ContinentalCityCheck.run();
         OldQuarterCheck.run();
+        TowerJourneyCheck.run();
         ScriptLanguageCheck.run();
     }
 

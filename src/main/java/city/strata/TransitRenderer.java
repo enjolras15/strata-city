@@ -7,23 +7,17 @@ import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.block.BlockRenderManager;
 import net.minecraft.client.render.entity.EntityRenderer;
 import net.minecraft.client.render.entity.EntityRendererFactory;
-import net.minecraft.client.render.item.ItemRenderer;
-import net.minecraft.client.render.model.json.ModelTransformationMode;
 import net.minecraft.client.texture.SpriteAtlasTexture;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.Entity;
-import net.minecraft.item.ItemStack;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.RotationAxis;
 
 public final class TransitRenderer<T extends Entity> extends EntityRenderer<T> {
-    private final ItemRenderer items;
     private final BlockRenderManager blocks;
-    private final ItemStack vehicle = new ItemStack(Expedition.KETTENKRAD);
 
     public TransitRenderer(EntityRendererFactory.Context ctx) {
         super(ctx);
-        items = ctx.getItemRenderer();
         blocks = ctx.getBlockRenderManager();
         shadowRadius = 0.85F;
     }
@@ -31,12 +25,10 @@ public final class TransitRenderer<T extends Entity> extends EntityRenderer<T> {
     @Override public void render(T entity, float yaw, float delta, MatrixStack matrices,
                                  VertexConsumerProvider vertices, int light) {
         matrices.push();
-        if (entity instanceof KettenkradEntity) {
+        if (entity instanceof KettenkradEntity vehicle) {
             matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-yaw));
-            matrices.translate(0, 1, 0);
-            matrices.scale(2, 2, 2);
-            items.renderItem(vehicle, ModelTransformationMode.NONE, light, OverlayTexture.DEFAULT_UV,
-                    matrices, vertices, entity.getWorld(), 0);
+            KettenkradModel.render(matrices, vertices, light, OverlayTexture.DEFAULT_UV,
+                    vehicle.trackTravel(delta), vehicle.steering(delta));
         } else {
             boolean freight = entity.getType() == Expedition.FREIGHT_TYPE;
             if (freight) matrices.scale(1.94F, 1.39F, 1.94F);

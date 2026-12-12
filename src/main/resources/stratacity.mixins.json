@@ -4,6 +4,6 @@
   "package": "city.strata.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": ["BlocksMixin", "ItemsMixin", "ItemGroupMixin", "ChunkGeneratorsMixin", "BiomeSourcesMixin", "CityWeatherMixin", "CitySpawnMixin", "LandmarkRegistryMixin", "TransitSchemaMixin"],
-  "client": ["CityFogMixin", "CityCloudsMixin", "ScriptLanguageLabelMixin", "CreativeSearchMixin", "TransitRenderersMixin"],
+  "client": ["CityFogMixin", "CityCloudsMixin", "ScriptLanguageLabelMixin", "CreativeSearchMixin", "TransitRenderersMixin", "VehicleItemMixin"],
   "injectors": { "defaultRequire": 1 }
 }

@@ -40,27 +40,77 @@ final class TransferTower {
     }
 
     static void draw(Material[] out, int x, int z, int last, Kind kind) {
+        draw(out, x, z, -1, last, kind);
+    }
+
+    static void span(Material[] out, int x, int z, TowerNetwork.Tower tower) {
+        if (inYard(x, z, tower.kind())) draw(out, x, z, tower.upper() - 1, tower.upper(), tower.kind());
+        if (tower.kind() == Kind.FREIGHT) freightLanding(out, x, z, tower.bottom(), tower.top());
+        if (Math.abs(x) <= 9 && Math.abs(z) <= 14) cladding(out, x, z, tower);
+    }
+
+    // The lower station carries the weight of the slab. At the upper end only the vented
+    // headhouse and the cut ends of the supply pipes project above the street.
+    private static void cladding(Material[] out, int x, int z, TowerNetwork.Tower tower) {
+        int u = Math.abs(x), v = Math.abs(z);
+        int base = tower.bottom(), top = tower.top();
+        boolean corner = u >= 7 && v >= 11;
+        if (corner) {
+            fill(out, base + 1, top + 9, u == 9 || v == 14 ? POLISHED_BASALT : TUFF);
+            for (int y = top - 32; y > base + 9; y -= 32)
+                fill(out, y - 1, y + 1, POLISHED_ANDESITE);
+            fill(out, top - 36, top - 31, DEEPSLATE_TILES);
+            fill(out, top + 7, top + 9, CRACKED_STONE_BRICKS);
+        }
+        if (u == 6 && v == 13) {
+            fill(out, base + 1, top + 11, x > 0 ? WEATHERED_COPPER : BROWN_TERRACOTTA);
+            for (int y = base + 6; y <= top + 10; y += 12) set(out, y, EXPOSED_CUT_COPPER);
+            set(out, top + 12, IRON_BARS);
+        }
+        if (v == 13 && u <= 5) {
+            for (int y = top - 32; y > base + 12; y -= 32) {
+                set(out, y, POLISHED_ANDESITE);
+                if (u == 5) fill(out, y - 7, y - 1, TUFF);
+            }
+            fill(out, top + 6, top + 8, DEEPSLATE_TILES);
+            set(out, top + 9, WEATHERED_COPPER);
+            // On the approach, a lit chevron points across the forecourt to the live route.
+            int arrowX = tower.kind() == Kind.SPIRAL ? -x : x;
+            for (int h = -2; h <= 2; h++) {
+                boolean mark = h == 0 ? arrowX >= -3 && arrowX <= 3 : arrowX == 3 - Math.abs(h);
+                set(out, base + 8 + h, mark ? OCHRE_FROGLIGHT : DEEPSLATE_TILES);
+            }
+            if (u == 4) set(out, top + 7, OCHRE_FROGLIGHT);
+        }
+        if (u <= 3 && v <= 4) {
+            set(out, top + 10, POLISHED_BASALT);
+            if (v % 2 == 0) set(out, top + 11, IRON_BARS);
+        }
+    }
+
+    private static void draw(Material[] out, int x, int z, int first, int last, Kind kind) {
         int u = x - RAMP_X, radius = Math.max(Math.abs(u), Math.abs(z));
         boolean ramp = kind != Kind.FREIGHT && radius <= OUTER;
         boolean hall = Math.abs(x) <= 8 && Math.abs(z) <= 12;
         boolean aisle = Math.abs(x) <= 4 && Math.abs(z) >= 10 && Math.abs(z) <= 29;
         boolean spur = kind != Kind.FREIGHT && x >= RAMP_X + OUTER + 1 && x <= 4 && Math.abs(Math.abs(z) - TURN_RADIUS) <= 4;
         int summit = PlateCity.deck(last);
+        int bottom = first < 0 ? 8 : PlateCity.deck(first);
         if (ramp || hall || aisle || spur) {
-            fill(out, 9, summit + 9, AIR);
-            if (ramp) spiral(out, u, z, radius, summit);
-            if (hall) hall(out, x, z, summit);
-            for (int level = 0; level <= last; level++) {
+            fill(out, bottom + 1, summit + 9, AIR);
+            if (ramp) spiral(out, u, z, radius, bottom, summit);
+            if (hall) hall(out, x, z, bottom, summit);
+            for (int level = Math.max(0, first); level <= last; level++) {
                 int top = PlateCity.deck(level);
                 landing(out, x, z, top, true, hall, aisle, spur, level == last);
-                landing(out, x, z, top - 24, false, hall, aisle, spur, false);
+                if (level != first) landing(out, x, z, top - 24, false, hall, aisle, spur, false);
             }
-            landing(out, x, z, 8, false, hall, aisle, false, false);
+            if (first < 0) landing(out, x, z, 8, false, hall, aisle, false, false);
             if (kind != Kind.LEGACY && hall) {
                 // The old lift doors are bricked shut. The original core remains a landmark.
-                if (Math.abs(x) <= 2 && Math.abs(z) <= 2) fill(out, 9, summit + 5, DEEPSLATE_TILES);
+                if (Math.abs(x) <= 2 && Math.abs(z) <= 2) fill(out, bottom + 1, summit + 5, DEEPSLATE_TILES);
                 if (Math.abs(x) <= 2 && z == 3) {
-                    for (int floor = 8; floor <= summit; floor = nextStop(floor)) {
+                    for (int floor = bottom; floor <= summit; floor = nextStop(floor)) {
                         fill(out, floor + 1, floor + 4, Math.abs(x) == 2 ? WEATHERED_COPPER : POLISHED_BASALT);
                     }
                 }
@@ -68,7 +118,7 @@ final class TransferTower {
         }
         if (kind == Kind.SPIRAL) damagedRoad(out, u, z, summit);
         // The ground stop meets the southwest corner from the outside of the helix.
-        if (kind != Kind.FREIGHT && (x >= RAMP_X - TURN_RADIUS - 4 && x <= 4 && z >= OUTER + 1 && z <= OUTER + 7
+        if (first < 0 && kind != Kind.FREIGHT && (x >= RAMP_X - TURN_RADIUS - 4 && x <= 4 && z >= OUTER + 1 && z <= OUTER + 7
                 || Math.abs(u + TURN_RADIUS) <= 4 && z >= TURN_RADIUS && z <= OUTER)) {
             set(out, 8, POLISHED_ANDESITE);
             fill(out, 9, 13, AIR);
@@ -101,18 +151,21 @@ final class TransferTower {
     }
 
     static void freightLanding(Material[] out, int x, int z, int last) {
+        freightLanding(out, x, z, 8, PlateCity.deck(last));
+    }
+
+    private static void freightLanding(Material[] out, int x, int z, int bottom, int summit) {
         int u = x - FREIGHT_X;
         if (x < 4 || x > FREIGHT_X + 6 || z < -5 || z > 10) return;
-        int summit = PlateCity.deck(last);
         boolean shaft = Math.abs(u) <= 2 && Math.abs(z) <= 2;
         // Leave the lower core's east wall standing between the new doorways.
-        if (x >= 9) fill(out, 9, summit + 7, AIR);
+        if (x >= 9) fill(out, bottom + 1, summit + 7, AIR);
         if (Math.abs(u) == 3 && Math.abs(z) == 3) {
-            fill(out, 8, summit + 7, POLISHED_BASALT);
-            for (int y = 24; y < summit + 6; y += 16) set(out, y, WEATHERED_COPPER);
+            fill(out, bottom, summit + 7, POLISHED_BASALT);
+            for (int y = bottom + 16; y < summit + 6; y += 16) set(out, y, WEATHERED_COPPER);
         }
-        if (u == -3 && z == -1 || u == 3 && z == 1) fill(out, 9, summit + 7, CHAIN);
-        for (int y = 8; y <= summit; y = nextStop(y)) {
+        if (u == -3 && z == -1 || u == 3 && z == 1) fill(out, bottom + 1, summit + 7, CHAIN);
+        for (int y = bottom; y <= summit; y = nextStop(y)) {
             if (shaft) continue;
             boolean concourse = z >= 4 && z <= 8;
             if (x < 9 && !concourse) continue;
@@ -121,7 +174,7 @@ final class TransferTower {
             if (Math.abs(u) <= 2 && z == -3 || Math.abs(u) == 3 && Math.abs(z) <= 1)
                 set(out, y + 1, IRON_BARS);
             if (z == 3 && u == -2 && y < summit) set(out, y + 1, FREIGHT_UP);
-            if (z == 3 && u == 2 && y > 8) set(out, y + 1, FREIGHT_DOWN);
+            if (z == 3 && u == 2 && y > bottom) set(out, y + 1, FREIGHT_DOWN);
             if (u == 4 && z == 6) set(out, y, SEA_LANTERN);
         }
         if (x >= 9 && Math.abs(u) <= 3 && Math.abs(z) <= 3) {
@@ -129,19 +182,19 @@ final class TransferTower {
         }
     }
 
-    private static void spiral(Material[] out, int u, int v, int radius, int summit) {
+    private static void spiral(Material[] out, int u, int v, int radius, int bottom, int summit) {
         if (radius < INNER) {
             if (Math.abs(u) >= INNER - 3 && Math.abs(v) >= INNER - 3) {
-                fill(out, 9, summit, POLISHED_BASALT);
-                for (int y = 16; y < summit; y += 32) fill(out, y, y + 1, WEATHERED_COPPER);
+                fill(out, bottom + 1, summit, POLISHED_BASALT);
+                for (int y = bottom + 8; y < summit; y += 32) fill(out, y, y + 1, WEATHERED_COPPER);
             }
             return;
         }
         int rise = halfSteps(u, v);
         boolean eastExit = u == OUTER && Math.abs(Math.abs(v) - TURN_RADIUS) <= 4;
-        for (int base = -16; base <= summit; base += 32) {
+        for (int base = bottom == 8 ? -16 : bottom; base <= summit; base += 32) {
             int y = base + rise / 2;
-            if (y < 8 || y > summit) continue;
+            if (y < bottom || y > summit || bottom != 8 && y == summit && rise != 0) continue;
             set(out, y - 1, GRAY_CONCRETE);
             set(out, y, POLISHED_ANDESITE);
             if ((rise & 1) != 0) set(out, y + 1, SMOOTH_STONE_SLAB);
@@ -155,16 +208,16 @@ final class TransferTower {
         }
     }
 
-    private static void hall(Material[] out, int x, int z, int summit) {
+    private static void hall(Material[] out, int x, int z, int bottom, int summit) {
         boolean wall = Math.abs(x) >= 7 || Math.abs(z) >= 11;
         if (wall) {
-            fill(out, 9, summit + 9, LIGHT_GRAY_CONCRETE);
-            for (int y = 32; y <= summit + 7; y += 32) {
+            fill(out, bottom + 1, summit + 9, LIGHT_GRAY_CONCRETE);
+            for (int y = (bottom / 32 + 1) * 32; y <= summit + 7; y += 32) {
                 set(out, y, POLISHED_ANDESITE);
                 if (Math.abs(x) < 5 || Math.abs(z) < 4) fill(out, y + 4, y + 12, IRON_BARS);
             }
         }
-        if (Math.abs(x) == 2 && z == -1) fill(out, 9, summit + 6, IRON_BLOCK);
+        if (Math.abs(x) == 2 && z == -1) fill(out, bottom + 1, summit + 6, IRON_BLOCK);
         set(out, summit + 9, GRAY_CONCRETE);
     }
 

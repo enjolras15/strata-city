@@ -1,26 +1,30 @@
-# Strata City 1.3.0-alpha.4
+# Strata City 1.3.0
 
-A world-generation mod for Minecraft Java Edition 1.20.1 using Fabric. Nine layers of hollow foundations rise above a coastline and enormous supporting columns. Look through broken floor edges into rooms, walk inside large pipes, and climb through breaches to reach their upper surfaces. The world seed changes coastlines, district outlines, damage, and equipment placement.
+A Fabric world for Minecraft Java Edition **1.20.1**. Nine hollow city plates rise above a coastline. Every transfer tower connects two neighboring levels. On arrival, follow the old street through the district to find the next ascent. The seed changes the tower sites, the route between them, the coastline and the surviving equipment.
 
 ## Create a new city
 
-1. Set up a Fabric profile for Minecraft Java Edition **1.20.1**. Development used Fabric Loader **0.16.14**. [Official Fabric installer](https://fabricmc.net/use/installer/)
-2. Download the JAR and place it in the `mods` folder of that profile's game directory. If you use an earlier version, replace its Strata City JAR with the new one. [Download Strata City 1.3.0-alpha.4](dist/strata-city-1.3.0-alpha.4.jar?raw=1)
-3. Launch Fabric and choose **Singleplayer → Create New World → World → World Type → Strata City / Tower Districts** (**階層都市・連絡塔と旧市街**). Seed **271828** is the example walk below.
+1. Set up a Fabric profile for Minecraft Java Edition **1.20.1**. Development used Fabric Loader **0.16.14** and Java 17. [Official Fabric installer](https://fabricmc.net/use/installer/)
+2. Replace the previous Strata City JAR in that profile's `mods` folder with [Strata City 1.3.0](dist/strata-city-1.3.0.jar?raw=1).
+3. Launch Fabric and select **Singleplayer → Create New World → World → World Type → Strata City / Tower Districts** (**階層都市・連絡塔と旧市街**). Keep structure generation enabled for the depot chests and memorial drawers. Use seed **271828** for the route below.
 
-Saved cities retain their original generator for explored and unexplored chunks. Create a new **Tower Districts** world for the freight cages, damaged spiral roads, wash courts and memorial keepsakes.
+Existing worlds retain their saved generator, including when exploring new chunks. Create a new **Tower Districts** world for the staggered towers and waymarks. The updated vehicle and equipment models also appear in older cities.
 
-## Walk the old quarter
+## From the snowfield to the ninth plate
 
-In seed **271828**, start on the eighth plate near **(0, 1233, 214)**. Head north along the avenue, toward decreasing Z. Housing grows denser as the transfer tower comes into view. At **Z=66**, turn east. Follow the exposed supply pipe to a recessed basin at **(19, 1233, 66)**. You can fill a bucket at the rim. The roofed room behind it has a window and two worn armchairs. Use a chair to sit, and sneak to stand up. The side of the avenue, the block frontage and the weathered roof can vary with the seed. Wash courts occupy selected apartment lots on other plates too.
+The numbers below are **player coordinates**. In any seed, use an illuminated arrow set into the pavement to read the next tower's type and horizontal coordinates. Arrows point toward the next ascent. Follow them in reverse for the tower back down.
 
-Return to the avenue and continue north into the tower. The original lift doors are sealed. An opening on the east side of the old hall reaches a later, open-sided freight cage. With structure generation enabled, the depot chest at **(5, 1233, 8)** supplies a two-seat Kettenkrad, a rifle, cartridges and field rations.
+1. **Find water.** From the starting terrace near **(0, 1233, 214)** walk north, toward decreasing Z. At **Z=66**, turn east. A weathered pipe still feeds the basin at **(19, 1233, 66)**. Fill a bucket at the rim. Behind the basin, use one of the armchairs to sit by the window and sneak to stand.
+2. **Visit the arrival tower.** Continue north to **X=0, Z=0**. This tower ends on plate eight. Its original doors are sealed. The depot chest at **(5, 1233, 8)** supplies a two-seat Kettenkrad, equipment and rations. Place the vehicle on clear pavement, board it and steer by looking. Use forward and back to drive.
+3. **Take the freight cage down and back.** On the east side of the hall use the down control at **(16, 1233, 3)**, on foot or from the driver's seat. Stop inside the eighth foundation at **Y=1209** and continue down to plate seven at **Y=1073**. The up controls are at **X=12, Z=3**. Both riders and the vehicle travel together.
+4. **Cross the eighth plate.** Back at **Y=1233**, pass the corner of the hall and turn west at **Z=20** to join the avenue at **X=0**. Go south to **Z=128**, east to **X=256**, then north to **Z=−234**. The illuminated chevron on the tower points west to the spiral.
+5. **Climb the spiral.** Enter at **(240, 1233, −234)** and turn north. On the third turn, the western straight is broken. Near **(196, 1313, −273)** take the narrow lane out to the west, then rejoin the original road. Five turns lead to the ninth street at **Y=1393**. The north exit just below it enters the foundation at **Y=1369**.
 
-- **Take the vehicle upstairs.** Use the Kettenkrad item on a clear floor and board it. Drive with forward/back and steer by looking. Approach the controls from the south along **Z=6**. From the driver's seat use the up control at **(12, 1233, 3)**. The vehicle and its riders travel together. The first stop is inside the ninth foundation at **Y=1369**. Use up again to reach the street at **Y=1393**. The down control is across from it at **X=16**. Pedestrians can use the same cage.
-- **Try the other ascent.** The next regional tower to the east is **1,280 blocks** away. Its road climbs around a hollow core. Five turns span one street-to-street rise. Between plates eight and nine a piece of the west straight is gone. From the approach near **(1220, 1313, −17)** the patched road swings west over the void and rejoins the original spiral farther south. Its surface rises in half-block steps.
-- **Visit the memorial.** Use `/locate structure stratacity:drawer_wall` to find a suitable seventh-layer site. Enter the foundation at **Y=1049** and approach the rows from their north aisles. Most panels are seized. An opening drawer can hold a chipped cup. The adjoining loading gallery and drainage route are original parts of the mod. [Episode 8](https://girls-last-tour.com/story/?ep=8) · [Author interview and manga artwork](https://nlab.itmedia.co.jp/cont/articles/3246024/)
+## The old quarters
 
-The two tower types draw on the vehicle-carrying lift in episode 3 and the broken spiral in episode 8. The wash court combines the reuse of water infrastructure with the domestic scale of the apartment visit. The cup, district layouts and tower spacing are original designs. [Episode 3](https://girls-last-tour.com/story/?ep=3) · [Episode 5](https://girls-last-tour.com/story/?ep=5) · [Episode 8](https://girls-last-tour.com/story/?ep=8)
+Homes and workshops cluster near both tower terminals. Their open courtyards, snowfields and former service areas vary with the seed. Enter the seventh foundation at **Y=1049** to explore the drawer walls. Use `/locate structure stratacity:drawer_wall` to find a suitable site and approach the rows from their north aisles. Most panels are seized. An opening drawer can hold a chipped cup. [Episode 8](https://girls-last-tour.com/story/?ep=8) · [Author interview and manga artwork](https://nlab.itmedia.co.jp/cont/articles/3246024/)
+
+The lift, damaged spiral and surviving domestic utilities draw on three separate places in *Girls' Last Tour*. The route markings, precise tower sites, chipped cup and adjacent loading gallery are original designs for this world. [Episode 3](https://girls-last-tour.com/story/?ep=3) · [Episode 5](https://girls-last-tour.com/story/?ep=5) · [Episode 8](https://girls-last-tour.com/story/?ep=8)
 
 Each plate runs continuously east–west. Across the ribbon, the lowest plate spans about **13,000 blocks** and the top spans about **5,960**. Stepped openings admit daylight and snow. In natural weather, clear spells last 45–105 seconds and precipitation lasts 5½–9 minutes at normal tick speed. Terrain fog appears in falling snow outdoors. On clear days you can see to your render distance.
 
@@ -79,4 +83,4 @@ For a dedicated server, install the same JAR on a Fabric server for Minecraft 1.
 
 ## Build from source
 
-Use JDK 17. Run `gradlew.bat build` on Windows or `sh gradlew build` on macOS and Linux. The output is `build/libs/strata-city-1.3.0-alpha.4.jar`. The editable script translations are UTF-8 hiragana in `src/main/resources/resourcepacks/shuumatsu/assets`. Gradle maps the readings to the bundled bitmap font when it packages the JAR.
+Use JDK 17. Run `gradlew.bat build` on Windows or `sh gradlew build` on macOS and Linux. The output is `build/libs/strata-city-1.3.0.jar`. The editable script translations are UTF-8 hiragana in `src/main/resources/resourcepacks/shuumatsu/assets`. Gradle maps the readings to the bundled bitmap font when it packages the JAR.
