@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "half=bottom": { "model": "stratacity:block/tank_window" },
+    "half=top": { "model": "stratacity:block/tank_window", "x": 180 }
+  }
+}

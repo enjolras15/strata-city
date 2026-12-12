@@ -3,7 +3,7 @@
     "minecraft:overworld": {
       "type": "stratacity:deep_city",
       "generator": {
-        "type": "stratacity:staggered_towers",
+        "type": "stratacity:snowmelt",
         "biome_source": {
           "type": "stratacity:districts",
           "coast": "stratacity:terraces",

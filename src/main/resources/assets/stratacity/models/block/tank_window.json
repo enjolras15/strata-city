@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": { "particle": "minecraft:block/glass", "rim": "minecraft:block/dark_prismarine" },
+  "elements": [
+    {
+      "from": [0,0,0], "to": [16,1.25,16],
+      "faces": {
+        "up": {"texture":"#rim"}, "down": {"texture":"#rim"},
+        "south": {"texture":"#rim"}, "north": {"texture":"#rim"},
+        "east": {"texture":"#rim"}, "west": {"texture":"#rim"}
+      }
+    }
+  ]
+}

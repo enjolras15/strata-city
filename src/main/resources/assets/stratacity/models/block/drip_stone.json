@@ -1,0 +1,125 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/tuff",
+    "foot": "minecraft:block/deepslate_bricks",
+    "base": "minecraft:block/tuff",
+    "bed": "minecraft:block/polished_andesite",
+    "lip": "minecraft:block/stone",
+    "chip": "minecraft:block/cracked_stone_bricks",
+    "pool": "minecraft:block/dark_prismarine"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 2, 16],
+      "faces": {
+        "north": { "texture": "#foot" },
+        "south": { "texture": "#foot" },
+        "east": { "texture": "#foot" },
+        "west": { "texture": "#foot" },
+        "down": { "texture": "#foot", "cullface": "down" }
+      }
+    },
+    {
+      "from": [0, 2, 0],
+      "to": [16, 11, 16],
+      "faces": {
+        "north": { "texture": "#base" },
+        "south": { "texture": "#base" },
+        "east": { "texture": "#base" },
+        "west": { "texture": "#base" },
+        "up": { "texture": "#base" }
+      }
+    },
+    {
+      "from": [3, 11, 3],
+      "to": [13, 13, 13],
+      "faces": {
+        "north": { "texture": "#bed" },
+        "south": { "texture": "#bed" },
+        "east": { "texture": "#bed" },
+        "west": { "texture": "#bed" },
+        "up": { "texture": "#bed" }
+      }
+    },
+    {
+      "from": [1, 13, 1],
+      "to": [15, 16, 15],
+      "faces": {
+        "north": { "texture": "#bed" },
+        "south": { "texture": "#bed" },
+        "east": { "texture": "#bed" },
+        "west": { "texture": "#bed" },
+        "up": { "texture": "#pool" },
+        "down": { "texture": "#bed" }
+      }
+    },
+    {
+      "from": [1, 16, 1],
+      "to": [15, 18.5, 4],
+      "faces": {
+        "north": { "texture": "#lip", "uv": [1, 6.75, 15, 9.25] },
+        "south": { "texture": "#lip", "uv": [1, 6.75, 15, 9.25] },
+        "east": { "texture": "#lip", "uv": [6.5, 6.75, 9.5, 9.25] },
+        "west": { "texture": "#lip", "uv": [6.5, 6.75, 9.5, 9.25] },
+        "up": { "texture": "#bed" }
+      }
+    },
+    {
+      "from": [1, 16, 4],
+      "to": [4, 18.5, 12],
+      "faces": {
+        "north": { "texture": "#lip", "uv": [6.5, 6.75, 9.5, 9.25] },
+        "south": { "texture": "#lip", "uv": [6.5, 6.75, 9.5, 9.25] },
+        "east": { "texture": "#lip", "uv": [4, 6.75, 12, 9.25] },
+        "west": { "texture": "#lip", "uv": [4, 6.75, 12, 9.25] },
+        "up": { "texture": "#bed" }
+      }
+    },
+    {
+      "from": [12, 16, 4],
+      "to": [15, 18.5, 12],
+      "faces": {
+        "north": { "texture": "#lip", "uv": [6.5, 6.75, 9.5, 9.25] },
+        "south": { "texture": "#lip", "uv": [6.5, 6.75, 9.5, 9.25] },
+        "east": { "texture": "#lip", "uv": [4, 6.75, 12, 9.25] },
+        "west": { "texture": "#lip", "uv": [4, 6.75, 12, 9.25] },
+        "up": { "texture": "#bed" }
+      }
+    },
+    {
+      "from": [1, 16, 12],
+      "to": [9, 18.5, 15],
+      "faces": {
+        "north": { "texture": "#lip", "uv": [4, 6.75, 12, 9.25] },
+        "south": { "texture": "#lip", "uv": [4, 6.75, 12, 9.25] },
+        "east": { "texture": "#lip", "uv": [6.5, 6.75, 9.5, 9.25] },
+        "west": { "texture": "#lip", "uv": [6.5, 6.75, 9.5, 9.25] },
+        "up": { "texture": "#bed" }
+      }
+    },
+    {
+      "from": [9, 16, 12],
+      "to": [11, 17, 15],
+      "faces": {
+        "north": { "texture": "#chip", "uv": [7, 7.5, 9, 8.5] },
+        "south": { "texture": "#chip", "uv": [7, 7.5, 9, 8.5] },
+        "east": { "texture": "#chip", "uv": [6.5, 7.5, 9.5, 8.5] },
+        "west": { "texture": "#chip", "uv": [6.5, 7.5, 9.5, 8.5] },
+        "up": { "texture": "#chip" }
+      }
+    },
+    {
+      "from": [12, 16, 12],
+      "to": [15, 18.5, 15],
+      "faces": {
+        "north": { "texture": "#lip", "uv": [6.5, 6.75, 9.5, 9.25] },
+        "south": { "texture": "#lip", "uv": [6.5, 6.75, 9.5, 9.25] },
+        "east": { "texture": "#lip", "uv": [6.5, 6.75, 9.5, 9.25] },
+        "west": { "texture": "#lip", "uv": [6.5, 6.75, 9.5, 9.25] },
+        "up": { "texture": "#bed" }
+      }
+    }
+  ]
+}

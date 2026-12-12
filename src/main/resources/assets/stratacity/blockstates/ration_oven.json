@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "phase=0": {
+      "model": "stratacity:block/ration_oven0"
+    },
+    "phase=1": {
+      "model": "stratacity:block/ration_oven1"
+    },
+    "phase=2": {
+      "model": "stratacity:block/ration_oven1"
+    },
+    "phase=3": {
+      "model": "stratacity:block/ration_oven2"
+    },
+    "phase=4": {
+      "model": "stratacity:block/ration_oven3"
+    }
+  }
+}

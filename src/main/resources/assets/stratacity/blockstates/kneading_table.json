@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "phase=0": {
+      "model": "stratacity:block/kneading_table0"
+    },
+    "phase=1": {
+      "model": "stratacity:block/kneading_table1"
+    },
+    "phase=2": {
+      "model": "stratacity:block/kneading_table2"
+    },
+    "phase=3": {
+      "model": "stratacity:block/kneading_table3"
+    },
+    "phase=4": {
+      "model": "stratacity:block/kneading_table0"
+    }
+  }
+}

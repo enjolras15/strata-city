@@ -17,7 +17,7 @@ abstract class CitySpawnMixin {
     private static void setCityEntrance(ServerWorldProperties target, BlockPos pos, float angle, ServerWorld world,
                                        ServerWorldProperties properties, boolean bonusChest, boolean debug) {
         if (!debug && world.getChunkManager().getChunkGenerator() instanceof CityChunkGenerator city && city.usesTowerDistricts()) {
-            target.setSpawnPos(new BlockPos(0, 1233, 214), 180.0F);
+            target.setSpawnPos(new BlockPos(0, 1233, 214), city.hasSnowmelt() ? 0.0F : 180.0F);
         } else {
             target.setSpawnPos(pos, angle);
         }

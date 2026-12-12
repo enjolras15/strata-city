@@ -1,14 +1,31 @@
-# Strata City 1.3.0
+# Strata City 1.4.0 · Snowmelt
 
-A Fabric world for Minecraft Java Edition **1.20.1**. Nine hollow city plates rise above a coastline. Every transfer tower connects two neighboring levels. On arrival, follow the old street through the district to find the next ascent. The seed changes the tower sites, the route between them, the coastline and the surviving equipment.
+A Fabric world for Minecraft Java Edition **1.20.1**. Nine hollow city plates rise above a coastline. Every transfer tower connects two neighboring levels. In the eighth plate's light well, snow melts through the roof of an abandoned shelter. An aqueduct leads to two places where the machinery still works. By the end of the walk you can have two meals, and a reason to give one away.
 
 ## Create a new city
 
 1. Set up a Fabric profile for Minecraft Java Edition **1.20.1**. Development used Fabric Loader **0.16.14** and Java 17. [Official Fabric installer](https://fabricmc.net/use/installer/)
-2. Replace the previous Strata City JAR in that profile's `mods` folder with [Strata City 1.3.0](dist/strata-city-1.3.0.jar?raw=1).
+2. Replace the previous Strata City JAR in that profile's `mods` folder with [Strata City 1.4.0](dist/strata-city-1.4.0.jar?raw=1).
 3. Launch Fabric and select **Singleplayer → Create New World → World → World Type → Strata City / Tower Districts** (**階層都市・連絡塔と旧市街**). Keep structure generation enabled for the depot chests and memorial drawers. Use seed **271828** for the route below.
 
-Existing worlds retain their saved generator, including when exploring new chunks. Create a new **Tower Districts** world for the staggered towers and waymarks. The updated vehicle and equipment models also appear in older cities.
+Existing worlds retain their saved generator, including when exploring new chunks. Create a new **Tower Districts** world for Snowmelt. The revised Kettenkrad model also appears in older cities.
+
+## A day at the waterworks
+
+Head **south** from the starting terrace toward the tilted roof. Use a block with the right mouse button. The first trip works on foot. There is also a two-seat Kettenkrad in the parking bay. At the crossing, warm lights lead west and cool lights lead east. Try listening before you turn the corner.
+
+<details>
+<summary>Walking directions and working equipment</summary>
+
+1. **Listen.** At **(0, 1233, 248)**, look east under the roof. Tap the tin, wood and stone receivers to change each pitch through five notes. Sit on either chair. Snow speeds up the rhythm. The parked vehicle appears once.
+2. **Cross the pipe.** Continue south to **Z=343** and turn west. Stop before the barrier at **X=−68**. The road has fallen away. At **X=−64** walk south to **Z=353**, follow the pipe west to **X=−102**, then turn north to rejoin the road at **Z=343**. Watch your footing.
+3. **Bake.** The three machines on the north side have one, two and three light bars. Use the hopper at **X=−114**, then the kneading bench at **X=−122**. Use the bench again to alternate between a slab and a ring. Start the oven at **X=−130**, wait four seconds for the bell and use it again to take two rations. Anyone can finish the batch.
+4. **Follow the water.** Retrace the pipe and continue east across the junction. The main doors are sealed. At **X=80**, turn south to **Z=352**, pass through the low hatch and turn north at **X=93**.
+5. **Share.** The small tank at **(113, 1233, 343)** contains a single living fish. Hold a ration and use the fish symbol on its west wall. Feeding is optional. The nursery is unique to the starting district. Other inland wells can have a shelter and a mill on different plates.
+
+</details>
+
+The falling drops, pipe crossing, food preparation and surviving fish draw on [episode 5](https://girls-last-tour.com/story/?ep=5), [episode 7](https://girls-last-tour.com/story/?ep=7) and [episode 9](https://girls-last-tour.com/story/?ep=9) of *Girls' Last Tour*. Their shared water supply, location and feeding interaction are original game design. The vehicle's sand paint, side markings and ribbed lamp take cues from the animation.
 
 ## From the snowfield to the ninth plate
 
@@ -83,4 +100,4 @@ For a dedicated server, install the same JAR on a Fabric server for Minecraft 1.
 
 ## Build from source
 
-Use JDK 17. Run `gradlew.bat build` on Windows or `sh gradlew build` on macOS and Linux. The output is `build/libs/strata-city-1.3.0.jar`. The editable script translations are UTF-8 hiragana in `src/main/resources/resourcepacks/shuumatsu/assets`. Gradle maps the readings to the bundled bitmap font when it packages the JAR.
+Use JDK 17. Run `gradlew.bat build` on Windows or `sh gradlew build` on macOS and Linux. The output is `build/libs/strata-city-1.4.0.jar`. The editable script translations are UTF-8 hiragana in `src/main/resources/resourcepacks/shuumatsu/assets`. Gradle maps the readings to the bundled bitmap font when it packages the JAR.

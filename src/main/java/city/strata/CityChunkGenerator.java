@@ -48,7 +48,8 @@ public final class CityChunkGenerator extends ChunkGenerator {
         TOWER_DISTRICTS("tower_districts", 1600, PlateCity::column),
         CONTINENTAL("continental", 1600, ContinentalCity::column),
         OLD_QUARTERS("old_quarters", 1600, (seed, x, z, out) -> PlateCity.column(seed, x, z, out, PlateCity.Plan.OLD_QUARTERS)),
-        STAGGERED("staggered_towers", 1600, (seed, x, z, out) -> PlateCity.column(seed, x, z, out, PlateCity.Plan.STAGGERED));
+        STAGGERED("staggered_towers", 1600, (seed, x, z, out) -> PlateCity.column(seed, x, z, out, PlateCity.Plan.STAGGERED)),
+        SNOWMELT("snowmelt", 1600, Snowmelt::column);
 
         public final Identifier id;
         public final Codec<CityChunkGenerator> codec;
@@ -76,7 +77,7 @@ public final class CityChunkGenerator extends ChunkGenerator {
     private final Layout layout;
 
     private CityChunkGenerator(BiomeSource biomeSource, Layout layout) {
-        super(layout == Layout.STAGGERED && biomeSource instanceof DistrictBiomeSource districts
+        super((layout == Layout.STAGGERED || layout == Layout.SNOWMELT) && biomeSource instanceof DistrictBiomeSource districts
             ? districts.forNewWorld() : biomeSource);
         this.layout = layout;
     }
@@ -98,7 +99,11 @@ public final class CityChunkGenerator extends ChunkGenerator {
     }
 
     boolean hasStaggeredTowers() {
-        return layout == Layout.STAGGERED;
+        return layout == Layout.STAGGERED || hasSnowmelt();
+    }
+
+    public boolean hasSnowmelt() {
+        return layout == Layout.SNOWMELT;
     }
 
     @Override public StructurePlacementCalculator createStructurePlacementCalculator(
@@ -113,7 +118,11 @@ public final class CityChunkGenerator extends ChunkGenerator {
         Material[] materials = Material.values();
         BlockState[] states = new BlockState[materials.length];
         for (Material material : materials) {
-            if (material == Material.DRAWER_CLOSED || material == Material.DRAWER_OPENABLE) {
+            if (material == Material.VIEW_LOWER || material == Material.VIEW_UPPER) {
+                states[material.ordinal()] = WorksBlock.window(material == Material.VIEW_UPPER);
+            } else if (WorksBlock.BLOCKS.containsKey(material)) {
+                states[material.ordinal()] = WorksBlock.BLOCKS.get(material).getDefaultState();
+            } else if (material == Material.DRAWER_CLOSED || material == Material.DRAWER_OPENABLE) {
                 states[material.ordinal()] = DrawerBlocks.PANEL.getDefaultState()
                     .with(DrawerPanelBlock.MOVABLE, material == Material.DRAWER_OPENABLE);
             } else if (material.name().startsWith("WAY_")) {
@@ -173,6 +182,7 @@ public final class CityChunkGenerator extends ChunkGenerator {
                         BlockState state = Palette.STATES[column[i].ordinal()];
                         chunk.setBlockState(pos.set(worldX, y, worldZ), state, false);
                         if (column[i] == Material.IRON_BARS) chunk.markBlockForPostProcessing(pos);
+                        if (state.getBlock() instanceof WorksBlock device) device.start(chunk, pos);
                         if (!foundSurface) {
                             surface.trackUpdate(x, y, z, state);
                             foundSurface = true;
@@ -223,6 +233,13 @@ public final class CityChunkGenerator extends ChunkGenerator {
                                              StructureAccessor structures, Chunk chunk, StructureTemplateManager templates) {
         if (usesTowerDistricts()) super.setStructureStarts(registries, placement, structures, chunk, templates);
     }
-    @Override public void populateEntities(ChunkRegion region) {}
+    @Override public void populateEntities(ChunkRegion region) {
+        // This is the initial population pass only. Driving away or packing the
+        // vehicle must leave an empty parking bay on subsequent chunk loads.
+        if (!hasSnowmelt() || region.getCenterPos().x != 0 || region.getCenterPos().z != 15) return;
+        var bike = new KettenkradEntity(Expedition.TRACK_TYPE, region.toServerWorld());
+        bike.refreshPositionAndAngles(8.5, PlateCity.deck(7) + 1.0, Snowmelt.SHELTER - 5.5, 116, 0);
+        region.spawnEntity(bike);
+    }
     @Override public void getDebugHudText(List<String> lines, NoiseConfig config, BlockPos pos) {}
 }

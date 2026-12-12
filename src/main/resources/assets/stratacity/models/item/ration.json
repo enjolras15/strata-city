@@ -1,5 +1,6 @@
 {
   "parent": "minecraft:block/block",
+  "overrides": [{"predicate": {"custom_model_data": 1401}, "model": "stratacity:item/ration_ring"}],
   "textures": {"bread":"minecraft:block/stripped_oak_log","paper":"minecraft:block/sandstone_top","ink":"minecraft:block/brown_terracotta","edge":"minecraft:block/sandstone_top","particle":"minecraft:block/stripped_oak_log"},
   "display": {"gui":{"rotation":[28,32,-12],"translation":[0,0,0],"scale":[1,1,1]},"thirdperson_righthand":{"rotation":[0,0,0],"translation":[0,0,0],"scale":[0.6,0.6,0.6]}},
   "elements": [

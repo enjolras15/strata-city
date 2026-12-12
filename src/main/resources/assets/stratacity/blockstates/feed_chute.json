@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "": {
+      "model": "stratacity:block/feed_chute",
+      "y": 90
+    }
+  }
+}
