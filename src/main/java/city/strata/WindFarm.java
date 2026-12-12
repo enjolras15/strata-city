@@ -163,7 +163,6 @@ final class WindFarm {
         if (z == 29 && a >= 8 && a <= 12) set(out, top + 1, SPRUCE_PLANKS);
         if (z == 31 && (a == 9 || a == 11)) set(out, top + 1, REST_SEAT);
         if (z == 40 && a >= 8 && a <= 12) set(out, top + 1, a == 10 ? CAULDRON : MUD_BRICKS);
-        if (z == 39 && x == 6) set(out, top + 1, SIGNAL_WIND);
     }
 
     private static void dwelling(Material[] out, int x, int z, int top, long age) {

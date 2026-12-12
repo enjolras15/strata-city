@@ -11,21 +11,17 @@ final class DistantJourney {
     private static final ThreadLocal<DistantJourney> CACHE = new ThreadLocal<>();
 
     enum Station {
-        WIND(SIGNAL_WIND, WindFarm::draw),
-        FIELD(SIGNAL_FIELD, Airfield::draw),
-        SKY(SIGNAL_SKY, Horizon::draw),
-        LIBRARY(SIGNAL_LIBRARY, SnowLibrary::draw),
-        TRAIN(SIGNAL_TRAIN, StillTrain::draw),
-        TEMPLE(SIGNAL_TEMPLE, LampTemple::draw);
+        WIND(WindFarm::draw),
+        FIELD(Airfield::draw),
+        SKY(Horizon::draw),
+        LIBRARY(SnowLibrary::draw),
+        TRAIN(StillTrain::draw),
+        TEMPLE(LampTemple::draw);
 
-        final Material signal;
         final Builder builder;
-        Station(Material signal, Builder builder) {
-            this.signal = signal;
+        Station(Builder builder) {
             this.builder = builder;
         }
-
-        int bit() { return 1 << ordinal(); }
     }
 
     interface Builder { void draw(Material[] out, long seed, int x, int z, int top); }
@@ -35,7 +31,6 @@ final class DistantJourney {
 
     final long seed;
     final Stop[] stops = new Stop[6];
-    static final int COMPLETE = (1 << Station.values().length) - 1;
 
     static DistantJourney at(long seed) {
         DistantJourney plan = CACHE.get();
@@ -73,32 +68,13 @@ final class DistantJourney {
         return Math.floorMod(to - from + HALF, LENGTH) - HALF;
     }
 
-    Stop next(int from, int known) {
-        Stop result = null;
-        int best = Integer.MAX_VALUE;
-        for (Stop stop : stops) {
-            int distance = Math.abs(delta(from, stop.metre()));
-            if ((known & stop.station.bit()) == 0 && distance < best) {
-                best = distance;
-                result = stop;
-            }
-        }
-        return result;
+    static void column(long seed, int x, int z, Material[] out) {
+        draw(seed, x, z, out, true);
     }
 
-    static void column(long seed, int x, int z, Material[] out) {
+    static void draw(long seed, int x, int z, Material[] out, boolean oldSites) {
         Snowmelt.column(seed, x, z, out);
         int a = Math.abs(x), b = Math.abs(z);
-        if (a <= 6 && z == 229 && a >= 4) {
-            if (a == 4) {
-                set(out, TOP + 1, SIGNAL_HOME);
-                set(out, TOP, WEATHERED_COPPER);
-            } else if (a == 5) {
-                fill(out, TOP + 1, TOP + 5, POLISHED_BASALT);
-                fill(out, TOP + 6, TOP + 7, OCHRE_FROGLIGHT);
-                set(out, TOP + 8, WEATHERED_COPPER);
-            }
-        }
         if (a <= 14 && z >= 493 && z < Z - 5) {
             if (a <= 7) JourneyRoad.pave(out, z, x, false, false);
             if (a == 9 && z % 31 == 1) JourneyRoad.mast(out, TOP, z, SEA_LANTERN);
@@ -114,6 +90,9 @@ final class DistantJourney {
         int metre = project(x, z);
         if (alongX && Math.abs(across) <= 64) {
             for (Stop stop : plan.stops) {
+                // The new city has no circuit of six sites. Its airfields and wind farms
+                // need exposed pavement; the train, temple and archives live on other decks.
+                if (!oldSites && stop.station != Station.FIELD && stop.station != Station.WIND) continue;
                 int u = x - stop.x, v = z - stop.z;
                 if (Math.abs(u) > 120 || Math.abs(v) > 64) continue;
                 fill(out, TOP - 3, TOP, POLISHED_ANDESITE);
@@ -136,7 +115,6 @@ final class DistantJourney {
             if (Math.abs(across) <= 9) JourneyRoad.pave(out, metre, across, true, false);
             if (z == Z + 7 && a == 0) {
                 fill(out, TOP + 1, TOP + 10, POLISHED_BASALT);
-                set(out, TOP + 1, SIGNAL_HOME);
                 fill(out, TOP + 8, TOP + 9, OCHRE_FROGLIGHT);
             }
             return;

@@ -48,7 +48,6 @@ final class SnowLibrary {
             set(out, top, lamp ? OCHRE_FROGLIGHT : line ? EXPOSED_CUT_COPPER : SMOOTH_STONE);
             set(out, top + 1, AIR);
         }
-        if (x == 0 && z == 40) set(out, top + 1, SIGNAL_LIBRARY);
     }
 
     private static int radius(int x, int z) {

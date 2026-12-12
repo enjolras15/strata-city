@@ -1,1 +1,1 @@
-76fd6de70a6f96c3a92068f6d71cc30529f6a2019b545d88cc90c02daa891e04  strata-city-1.5.0.jar
+7a3e8e3a9acb307185e1b18c79fa807ca8c52f27d0fe53ca733cdc1f12eb7ad9  strata-city-1.6.0.jar

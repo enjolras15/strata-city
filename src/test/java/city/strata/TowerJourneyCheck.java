@@ -9,6 +9,7 @@ import static city.strata.Material.*;
 final class TowerJourneyCheck {
     private final Material[] blocks = new Material[1600];
     private final long seed;
+    private boolean extended;
 
     private TowerJourneyCheck(long seed) { this.seed = seed; }
 
@@ -24,6 +25,12 @@ final class TowerJourneyCheck {
             test.region(0, 0, true);
             test.region(-1280, -1280, true);
             test.region(1280, 3840, false);
+            test.extended = true;
+            test.region(0, 0, true);
+            test.region(-1280, -1280, true);
+            for (int i = 0; i < 9; i++)
+                System.out.println("Site " + seed + " L" + (i+1) + " " + LayerJourney.district(seed,0,0,i)
+                        + " arrives " + home.arrival(i));
             test.sample(0, 214);
             test.check(test.at(1232) != AIR && test.at(1392) == AIR, "spawn shelf", 0, 1232, 214);
             for (int y = 1233; y < 1410; y++) test.check(test.at(y) == AIR, "open sky", 0, y, 214);
@@ -111,7 +118,8 @@ final class TowerJourneyCheck {
 
     private void sample(int x, int z) {
         Arrays.fill(blocks, AIR);
-        PlateCity.column(seed, x, z, blocks, PlateCity.Plan.STAGGERED);
+        if (extended) LayerJourney.column(seed, x, z, blocks);
+        else PlateCity.column(seed, x, z, blocks, PlateCity.Plan.STAGGERED);
     }
 
     private Material at(int y) { return blocks[y + 64]; }

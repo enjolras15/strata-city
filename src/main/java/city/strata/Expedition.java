@@ -92,7 +92,8 @@ public final class Expedition {
         Items.register(new Identifier("stratacity", "type_38"), RIFLE);
         Items.register(new Identifier("stratacity", "cartridge"), AMMO);
         Items.register(new Identifier("stratacity", "ration"), RATION);
-        Items.register(new Identifier("stratacity", "receiver"), SignalReceiver.ITEM);
+        // Old inventory stacks load as scrap. No interaction, tick, creative tab or source.
+        Items.register(new Identifier("stratacity", "receiver"), new Item(new Item.Settings()));
         Items.register(LiftControlBlock.UP);
         Items.register(LiftControlBlock.DOWN);
         Items.register(RestSeatBlock.CHAIR);

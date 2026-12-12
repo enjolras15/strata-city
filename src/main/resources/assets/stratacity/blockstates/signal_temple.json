@@ -1,7 +1,1 @@
-{
-  "variants": {
-    "": {
-      "model": "stratacity:block/signal_post"
-    }
-  }
-}
+{"variants":{"":{"model":"minecraft:block/weathered_copper"}}}

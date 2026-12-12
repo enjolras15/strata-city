@@ -50,7 +50,8 @@ public final class CityChunkGenerator extends ChunkGenerator {
         OLD_QUARTERS("old_quarters", 1600, (seed, x, z, out) -> PlateCity.column(seed, x, z, out, PlateCity.Plan.OLD_QUARTERS)),
         STAGGERED("staggered_towers", 1600, (seed, x, z, out) -> PlateCity.column(seed, x, z, out, PlateCity.Plan.STAGGERED)),
         SNOWMELT("snowmelt", 1600, Snowmelt::column),
-        DISTANT("distant_stations", 1600, DistantJourney::column);
+        DISTANT("distant_stations", 1600, DistantJourney::column),
+        NINE_LAYERS("nine_layers", 1600, LayerJourney::column);
 
         public final Identifier id;
         public final Codec<CityChunkGenerator> codec;
@@ -78,7 +79,8 @@ public final class CityChunkGenerator extends ChunkGenerator {
     private final Layout layout;
 
     private CityChunkGenerator(BiomeSource biomeSource, Layout layout) {
-        super((layout == Layout.STAGGERED || layout == Layout.SNOWMELT || layout == Layout.DISTANT) && biomeSource instanceof DistrictBiomeSource districts
+        super((layout == Layout.STAGGERED || layout == Layout.SNOWMELT || layout == Layout.DISTANT
+                || layout == Layout.NINE_LAYERS) && biomeSource instanceof DistrictBiomeSource districts
             ? districts.forNewWorld() : biomeSource);
         this.layout = layout;
     }
@@ -104,11 +106,11 @@ public final class CityChunkGenerator extends ChunkGenerator {
     }
 
     public boolean hasSnowmelt() {
-        return layout == Layout.SNOWMELT || hasJourney();
+        return layout == Layout.SNOWMELT || layout == Layout.DISTANT || hasLayers();
     }
 
-    boolean hasJourney() {
-        return layout == Layout.DISTANT;
+    public boolean hasLayers() {
+        return layout == Layout.NINE_LAYERS;
     }
 
     @Override public StructurePlacementCalculator createStructurePlacementCalculator(
@@ -125,8 +127,6 @@ public final class CityChunkGenerator extends ChunkGenerator {
         for (Material material : materials) {
             if (material == Material.VIEW_LOWER || material == Material.VIEW_UPPER) {
                 states[material.ordinal()] = WorksBlock.window(material == Material.VIEW_UPPER);
-            } else if (JourneyPost.POSTS.containsKey(material)) {
-                states[material.ordinal()] = JourneyPost.POSTS.get(material).getDefaultState();
             } else if (WorksBlock.BLOCKS.containsKey(material)) {
                 states[material.ordinal()] = WorksBlock.BLOCKS.get(material).getDefaultState();
             } else if (material == Material.DRAWER_CLOSED || material == Material.DRAWER_OPENABLE) {
@@ -142,6 +142,13 @@ public final class CityChunkGenerator extends ChunkGenerator {
                     .getDefaultState().with(LiftControlBlock.FREIGHT, true);
             } else if (material == Material.LIFT_UP || material == Material.LIFT_DOWN) {
                 states[material.ordinal()] = (material == Material.LIFT_UP ? LiftControlBlock.UP : LiftControlBlock.DOWN).getDefaultState();
+            } else if (material == Material.LADDER_NORTH) {
+                states[material.ordinal()] = Blocks.LADDER.getDefaultState().with(LadderBlock.FACING, Direction.NORTH);
+            } else if (material == Material.STONE_BRICK_STAIRS_NORTH) {
+                states[material.ordinal()] = Blocks.STONE_BRICK_STAIRS.getDefaultState().with(StairsBlock.FACING, Direction.NORTH);
+            } else if (material == Material.RAIL_EAST) {
+                states[material.ordinal()] = Blocks.RAIL.getDefaultState().with(net.minecraft.block.RailBlock.SHAPE,
+                        net.minecraft.block.enums.RailShape.EAST_WEST);
             } else if (material == Material.LADDER_SOUTH) {
                 states[material.ordinal()] = Blocks.LADDER.getDefaultState().with(LadderBlock.FACING, Direction.SOUTH);
             } else if (material == Material.FALLING_WATER) {
@@ -159,6 +166,12 @@ public final class CityChunkGenerator extends ChunkGenerator {
 
     static long layoutSeed(NoiseConfig config) {
         return config.getOrCreateRandomDeriver(Layout.LEGACY.id).split(0, 0, 0).nextLong();
+    }
+
+    public BlockPos entrance(net.minecraft.server.world.ServerWorld world) {
+        long seed = layoutSeed(world.getChunkManager().getNoiseConfig());
+        var gate = LayerJourney.district(seed, 0, 0, 2);
+        return new BlockPos(gate.x(), PlateCity.deck(2) + 1, gate.z() - 58);
     }
 
     private void sample(Material[] column, long seed, int x, int z) {
@@ -243,6 +256,16 @@ public final class CityChunkGenerator extends ChunkGenerator {
     @Override public void populateEntities(ChunkRegion region) {
         // This is the initial population pass only. Driving away or packing the
         // vehicle must leave an empty parking bay on subsequent chunk loads.
+        if (hasLayers()) {
+            var start = entrance(region.toServerWorld());
+            int x = start.getX() + 5, z = start.getZ() + 16;
+            if (region.getCenterPos().x == (x >> 4) && region.getCenterPos().z == (z >> 4)) {
+                var vehicle = new KettenkradEntity(Expedition.TRACK_TYPE, region.toServerWorld());
+                vehicle.refreshPositionAndAngles(x + .5, start.getY(), z + .5, 0, 0);
+                region.spawnEntity(vehicle);
+            }
+            return;
+        }
         if (!hasSnowmelt() || region.getCenterPos().x != 0 || region.getCenterPos().z != 15) return;
         var bike = new KettenkradEntity(Expedition.TRACK_TYPE, region.toServerWorld());
         bike.refreshPositionAndAngles(8.5, PlateCity.deck(7) + 1.0, Snowmelt.SHELTER - 5.5, 116, 0);

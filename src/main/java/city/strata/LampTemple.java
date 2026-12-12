@@ -82,7 +82,6 @@ final class LampTemple {
         d = Math.min(d, distance(x, z, 0, 43, 47));
         if (d <= 2) set(out, top, d == 2 ? EXPOSED_CUT_COPPER : SMOOTH_STONE);
         if (d == 2 && (x + z) % 9 == 0) set(out, top, OCHRE_FROGLIGHT);
-        if (x == 0 && z == 48) set(out, top + 1, SIGNAL_TEMPLE);
     }
 
     private static int distance(int across, int along, int centre, int start, int end) {

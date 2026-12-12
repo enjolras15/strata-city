@@ -1,10 +1,4 @@
 {
   "replace": false,
-  "values": [
-    "stratacity:tower_districts",
-    "stratacity:strata",
-    "stratacity:drawer_court",
-    "stratacity:drawer_court_intact",
-    "stratacity:drawer_court_plain"
-  ]
+  "values": ["stratacity:tower_districts"]
 }

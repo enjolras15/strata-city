@@ -100,7 +100,7 @@ final class Airfield {
         }
         // A paper-covered desk, one narrow bunk and a chair looking back into the hall.
         if (x >= -51 && x <= -45 && z == 51) {
-            set(out, top + 1, x == -48 ? SIGNAL_FIELD : SPRUCE_PLANKS);
+            set(out, top + 1, SPRUCE_PLANKS);
             if (x == -50 || x == -46) set(out, top + 2, SMOOTH_STONE_SLAB);
         }
         if (x == -53 && z == 53) set(out, top + 1, REST_SEAT);

@@ -65,7 +65,6 @@ final class Horizon {
         set(out, y, ring ? WEATHERED_COPPER : spoke ? EXPOSED_CUT_COPPER : DEEPSLATE_TILES);
         if (r == 14 && a > 4) set(out, y + 1, SMOOTH_STONE_SLAB);
         if (a == 6 && v == 2) set(out, y + 1, REST_SEAT);
-        if (a == 0 && v == 4) set(out, y + 1, SIGNAL_SKY);
     }
 
     private static void dish(Material[] out, int x, int u, int v, int top, long wear) {

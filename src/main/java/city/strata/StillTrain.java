@@ -124,7 +124,7 @@ final class StillTrain {
             set(out, top + 1, bay == 7 ? REST_SEAT : SPRUCE_PLANKS);
         }
         if (x == 98 && side <= 3) {
-            set(out, top + 1, side == 0 ? SIGNAL_TRAIN : POLISHED_BASALT);
+            set(out, top + 1, POLISHED_BASALT);
             if (side == 3) set(out, top + 2, EXPOSED_CUT_COPPER);
         }
     }

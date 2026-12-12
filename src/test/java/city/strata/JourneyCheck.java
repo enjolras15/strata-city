@@ -9,6 +9,7 @@ final class JourneyCheck {
     private final Material[] blocks = new Material[1600];
     private final long seed;
     private final DistantJourney plan;
+    private boolean newCity;
 
     private JourneyCheck(long seed) {
         this.seed = seed;
@@ -20,10 +21,11 @@ final class JourneyCheck {
             JourneyCheck check = new JourneyCheck(seed);
             check.approach();
             check.ring();
-            check.navigation();
             for (Stop stop : check.plan.stops) check.visit(stop);
+            check.newCity = true;
+            check.ring();
         }
-        System.out.println("Distant stations: three complete circuits, both directions and six walk-ins passed");
+        System.out.println("Three legacy and three new circuits plus legacy entrances passed");
     }
 
     private void approach() {
@@ -38,9 +40,6 @@ final class JourneyCheck {
             check(mismatch < 0, "changed outside journey", x, mismatch - 64, z);
         }
         for (int z = 16; z <= Z; z++) walk(0, z, TOP);
-        expect(4, TOP + 1, 229, SIGNAL_HOME);
-        expect(-4, TOP + 1, 229, SIGNAL_HOME);
-        expect(0, TOP + 1, Z + 7, SIGNAL_HOME);
         for (int n = 0; n <= 15; n++) walk(0, -Z - n, TOP);
         for (int u = -8; u <= 8; u++) walk(u, -Z - 15, TOP);
         expect(8, TOP + 1, -Z - 16, FLOUR_BIN);
@@ -98,37 +97,6 @@ final class JourneyCheck {
         return floor == WEATHERED_COPPER || floor == SEA_LANTERN;
     }
 
-    private void navigation() {
-        check(delta(LENGTH - 1, 1) == 2 && delta(1, LENGTH - 1) == -2, "wraparound", 0, TOP, Z);
-        int seen = 0;
-        for (Stop stop : plan.stops) {
-            int m = stop.metre();
-            check(project(stop.x(), stop.z()) == m && (seen & stop.station().bit()) == 0,
-                    "misplaced or repeated stop", stop.x(), TOP, stop.z());
-            for (int side : new int[]{-1, 1}) {
-                int from = m + side * 32;
-                Stop target = plan.next(from, 0);
-                check(stop.equals(target) && delta(from, target.metre()) == -side * 32,
-                        "wrong direction near stop", stop.x(), TOP, stop.z());
-            }
-            seen |= stop.station().bit();
-        }
-        check(seen == COMPLETE && plan.next(0, seen) == null, "incomplete station set", 0, TOP, Z);
-        int known = 0, from = 0;
-        for (int i = 0; i < plan.stops.length; i++) {
-            Stop next = plan.next(from, known);
-            check(next != null && (known & next.station().bit()) == 0, "repeated destination", 0, TOP, Z);
-            for (Stop other : plan.stops) {
-                if ((known & other.station().bit()) == 0)
-                    check(Math.abs(delta(from, next.metre())) <= Math.abs(delta(from, other.metre())),
-                            "closer unvisited station", other.x(), TOP, other.z());
-            }
-            known |= next.station().bit();
-            from = next.metre();
-        }
-        check(known == COMPLETE && plan.next(from, known) == null, "journey completion", 0, TOP, Z);
-    }
-
     private void visit(Stop stop) {
         // Local turns, ending with the signal itself. Walk up to the adjacent block.
         int[][] route = switch (stop.station()) {
@@ -152,10 +120,6 @@ final class JourneyCheck {
                 v += dz;
             }
         }
-        expect(stop.x() + u, y + 1, stop.z() + v, stop.station().signal);
-        if (seed == 7211213509329551183L)
-            System.out.printf("Layout %d %s entrance X=%d Z=%d, signal X=%d Y=%d Z=%d%n",
-                    seed, stop.station(), stop.x(), stop.z(), stop.x() + u, y + 1, stop.z() + v);
     }
 
     private void walk(int x, int z, int y) {
@@ -167,7 +131,8 @@ final class JourneyCheck {
 
     private void sample(int x, int z) {
         Arrays.fill(blocks, AIR);
-        DistantJourney.column(seed, x, z, blocks);
+        if (newCity) LayerJourney.column(seed, x, z, blocks);
+        else DistantJourney.column(seed, x, z, blocks);
     }
 
     private void expect(int x, int y, int z, Material expected) {
