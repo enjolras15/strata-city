@@ -2,7 +2,7 @@ plugins {
     id 'fabric-loom' version '1.6.12'
 }
 
-version = '1.4.0'
+version = '1.5.0'
 group = 'city.strata'
 
 dependencies {

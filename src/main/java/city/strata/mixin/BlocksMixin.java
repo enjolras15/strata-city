@@ -5,6 +5,7 @@ import city.strata.LiftControlBlock;
 import city.strata.RestSeatBlock;
 import city.strata.WaymarkBlock;
 import city.strata.WorksBlock;
+import city.strata.JourneyPost;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
@@ -24,6 +25,7 @@ abstract class BlocksMixin {
     private static void registerDrawer(CallbackInfo callback) {
         DrawerBlocks.register();
         WorksBlock.register();
+        JourneyPost.register();
         Registry.register(Registries.BLOCK, new Identifier("stratacity", "waymark"), WaymarkBlock.PLATE);
         Registry.register(Registries.BLOCK, new Identifier("stratacity", "old_armchair"), RestSeatBlock.CHAIR);
         Registry.register(Registries.BLOCK, new Identifier("stratacity", "lift_up"), LiftControlBlock.UP);

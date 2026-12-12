@@ -22,6 +22,7 @@ public final class CityAccessCheck {
         OldQuarterCheck.run();
         TowerJourneyCheck.run();
         SnowmeltCheck.run();
+        JourneyCheck.run();
         ScriptLanguageCheck.run();
     }
 

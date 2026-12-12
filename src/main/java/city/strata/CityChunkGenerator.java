@@ -49,7 +49,8 @@ public final class CityChunkGenerator extends ChunkGenerator {
         CONTINENTAL("continental", 1600, ContinentalCity::column),
         OLD_QUARTERS("old_quarters", 1600, (seed, x, z, out) -> PlateCity.column(seed, x, z, out, PlateCity.Plan.OLD_QUARTERS)),
         STAGGERED("staggered_towers", 1600, (seed, x, z, out) -> PlateCity.column(seed, x, z, out, PlateCity.Plan.STAGGERED)),
-        SNOWMELT("snowmelt", 1600, Snowmelt::column);
+        SNOWMELT("snowmelt", 1600, Snowmelt::column),
+        DISTANT("distant_stations", 1600, DistantJourney::column);
 
         public final Identifier id;
         public final Codec<CityChunkGenerator> codec;
@@ -77,7 +78,7 @@ public final class CityChunkGenerator extends ChunkGenerator {
     private final Layout layout;
 
     private CityChunkGenerator(BiomeSource biomeSource, Layout layout) {
-        super((layout == Layout.STAGGERED || layout == Layout.SNOWMELT) && biomeSource instanceof DistrictBiomeSource districts
+        super((layout == Layout.STAGGERED || layout == Layout.SNOWMELT || layout == Layout.DISTANT) && biomeSource instanceof DistrictBiomeSource districts
             ? districts.forNewWorld() : biomeSource);
         this.layout = layout;
     }
@@ -103,7 +104,11 @@ public final class CityChunkGenerator extends ChunkGenerator {
     }
 
     public boolean hasSnowmelt() {
-        return layout == Layout.SNOWMELT;
+        return layout == Layout.SNOWMELT || hasJourney();
+    }
+
+    boolean hasJourney() {
+        return layout == Layout.DISTANT;
     }
 
     @Override public StructurePlacementCalculator createStructurePlacementCalculator(
@@ -120,6 +125,8 @@ public final class CityChunkGenerator extends ChunkGenerator {
         for (Material material : materials) {
             if (material == Material.VIEW_LOWER || material == Material.VIEW_UPPER) {
                 states[material.ordinal()] = WorksBlock.window(material == Material.VIEW_UPPER);
+            } else if (JourneyPost.POSTS.containsKey(material)) {
+                states[material.ordinal()] = JourneyPost.POSTS.get(material).getDefaultState();
             } else if (WorksBlock.BLOCKS.containsKey(material)) {
                 states[material.ordinal()] = WorksBlock.BLOCKS.get(material).getDefaultState();
             } else if (material == Material.DRAWER_CLOSED || material == Material.DRAWER_OPENABLE) {

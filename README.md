@@ -1,14 +1,41 @@
-# Strata City 1.4.0 · Snowmelt
+# Strata City 1.5.0 · Distant Signals
 
-A Fabric world for Minecraft Java Edition **1.20.1**. Nine hollow city plates rise above a coastline. Every transfer tower connects two neighboring levels. In the eighth plate's light well, snow melts through the roof of an abandoned shelter. An aqueduct leads to two places where the machinery still works. By the end of the walk you can have two meals, and a reason to give one away.
+A Fabric world for Minecraft Java Edition **1.20.1**. Nine hollow city plates rise above the coast. Each transfer tower serves just two neighboring plates. On the eighth street, a pair of radios still pick up six faint signals. The road beyond the waterworks runs for **15,360 blocks** before it brings you home.
 
 ## Create a new city
 
 1. Set up a Fabric profile for Minecraft Java Edition **1.20.1**. Development used Fabric Loader **0.16.14** and Java 17. [Official Fabric installer](https://fabricmc.net/use/installer/)
-2. Replace the previous Strata City JAR in that profile's `mods` folder with [Strata City 1.4.0](dist/strata-city-1.4.0.jar?raw=1).
+2. Replace the previous Strata City JAR in that profile's `mods` folder with [Strata City 1.5.0](dist/strata-city-1.5.0.jar?raw=1).
 3. Launch Fabric and select **Singleplayer → Create New World → World → World Type → Strata City / Tower Districts** (**階層都市・連絡塔と旧市街**). Keep structure generation enabled for the depot chests and memorial drawers. Use seed **271828** for the route below.
 
-Existing worlds retain their saved generator, including when exploring new chunks. Create a new **Tower Districts** world for Snowmelt. The revised Kettenkrad model also appears in older cities.
+Existing saves retain their original generator even in new chunks. **Create a new Tower Districts world** for Distant Signals. Keep only one Strata City JAR in your profile. Earlier builds remain on GitHub ([1.0](https://github.com/enjolras15/strata-city/tree/release/v1.0.0), [1.1](https://github.com/enjolras15/strata-city/tree/release/v1.1.0), [1.2 through 1.4](https://github.com/enjolras15/strata-city/tree/9ec50f2a1ec3fcb70b0256ed61a382efd488c6a4/dist)).
+
+## Before you leave
+
+1. Walk south from the spawn terrace. At **Z=229**, use either green radio with a bright horizontal dial (**X=4 or −4, Y=1233**). Leave an inventory slot free for your receiver. Bring food and pick up the two-seat Kettenkrad under the tilted roof.
+2. Follow the water main south. At **Z=640**, turn either way. The copper edges bend through deep cuts, snowdrifts and galleries. Pairs of tall amber lights mark the six entrances. The seed changes the distances and which side each place is on.
+3. Hold your receiver along the road to see the direction, approximate road distance and entrance coordinates of the nearest unheard signal. As you reach a station the display changes to a local clue. Use its radio to record a phrase. Use the handheld set to replay the music so far. **Recordings travel with the item.** Keep the same receiver for all six.
+4. Halfway around the circuit a small canteen faces the boiler room. You can use its flour bin, bench and oven just like the ones at the waterworks. The canteen has no signal. Stop for the view.
+
+<details>
+<summary>All six entrances in eastbound order for seed 271828</summary>
+
+Use the eighth street at **Y=1233**. All entrances face the road from its south side. The carriage and the wind turbines are stationary.
+
+| Station | Road X, Z | Where the radio was left |
+| --- | --- | --- |
+| Wind shelter | 932, 640 | In the east room under the large rotor |
+| Airfield | 2424, 640 | At a desk west of the unfinished wing |
+| Snowbound library | 1321, −640 | Inside the circular stacks, under the hanging light |
+| Observatory | −1370, −640 | Nine steps up between the dishes. Try it after dark. |
+| Stopped train | −2572, 640 | Through the carriage to the cab in the eastern tunnel |
+| Hall of lamps | −1027, 640 | Past the small face, along the copper inlay |
+
+The road turns at **X=±3200, Z=±640**. The canteen is just north of **(0, −640)**. Look back through the stacks, out of the train windows and up from the dial. You can listen to the finished piece anywhere.
+
+</details>
+
+The repeated faces, the airfield workshop, the view from the train and the sound of a broadcast draw on *Girls' Last Tour* ([episode 4](https://girls-last-tour.com/story/?ep=4), [episode 6](https://girls-last-tour.com/story/?ep=6), [episode 10](https://girls-last-tour.com/story/?ep=10)). The ring, placement of the stations, their floor plans and the six-part melody are original to the mod. The mod uses Minecraft blocks and note sounds.
 
 ## A day at the waterworks
 
@@ -100,4 +127,4 @@ For a dedicated server, install the same JAR on a Fabric server for Minecraft 1.
 
 ## Build from source
 
-Use JDK 17. Run `gradlew.bat build` on Windows or `sh gradlew build` on macOS and Linux. The output is `build/libs/strata-city-1.4.0.jar`. The editable script translations are UTF-8 hiragana in `src/main/resources/resourcepacks/shuumatsu/assets`. Gradle maps the readings to the bundled bitmap font when it packages the JAR.
+Use JDK 17. Run `gradlew.bat build` on Windows or `sh gradlew build` on macOS and Linux. The output is `build/libs/strata-city-1.5.0.jar`. The editable script translations are UTF-8 hiragana in `src/main/resources/resourcepacks/shuumatsu/assets`. Gradle maps the readings to the bundled bitmap font when it packages the JAR.

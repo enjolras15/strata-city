@@ -1,7 +1,1 @@
-ff02ad6849375bbd4e669bf683d0862f09f508d66bed8cb90b2bfc7abc926bf9  strata-city-1.2.0.jar
-bfdd04f0ba81f66b0591dc9c49d1aa52bc309145a37870698f331ec86fc6acea  strata-city-1.3.0-alpha.1.jar
-55684a2a39aced2aa9b6cf25dfca43651d9692b84d1a331c6654f9bd14d5ccf8  strata-city-1.3.0-alpha.2.jar
-7eb5f7e53ad13aa64f35a1ac43cff796207d640d9e3b7a8a9e55f6ff3a50bf07  strata-city-1.3.0-alpha.3.jar
-d3d1408e139759cbabd244650aba29de9a2d829971f8dd700a48ccdffd1bd7e1  strata-city-1.3.0-alpha.4.jar
-4050874133ca6f193304e1533c5d9365c86a08d974d8528ef571afb08cedae57  strata-city-1.3.0.jar
-7c2503e1f9a3233f20d1f9a294e39961a8e5db682ddf3b7d9809cbcfc33a538b  strata-city-1.4.0.jar
+76fd6de70a6f96c3a92068f6d71cc30529f6a2019b545d88cc90c02daa891e04  strata-city-1.5.0.jar
