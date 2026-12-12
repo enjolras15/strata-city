@@ -2,6 +2,7 @@ package city.strata.mixin;
 
 import city.strata.DrawerBlocks;
 import city.strata.Expedition;
+import city.strata.RoadHardware;
 import net.minecraft.item.Items;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -14,5 +15,6 @@ abstract class ItemsMixin {
     private static void registerPanelItem(CallbackInfo callback) {
         DrawerBlocks.registerItem();
         Expedition.registerItems();
+        RoadHardware.registerItems();
     }
 }

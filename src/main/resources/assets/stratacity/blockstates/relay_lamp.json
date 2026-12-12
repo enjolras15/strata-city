@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "stratacity:block/relay_lamp"
+    },
+    "lit=true": {
+      "model": "stratacity:block/caged_lamp"
+    }
+  }
+}

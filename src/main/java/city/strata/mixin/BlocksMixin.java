@@ -3,6 +3,7 @@ package city.strata.mixin;
 import city.strata.DrawerBlocks;
 import city.strata.LiftControlBlock;
 import city.strata.RestSeatBlock;
+import city.strata.RoadHardware;
 import city.strata.WaymarkBlock;
 import city.strata.WorksBlock;
 import net.minecraft.registry.Registries;
@@ -24,6 +25,7 @@ abstract class BlocksMixin {
     private static void registerDrawer(CallbackInfo callback) {
         DrawerBlocks.register();
         WorksBlock.register();
+        RoadHardware.register();
         // Retain registry keys for already saved 1.5 chunks. These are plain, breakable metal.
         for (String suffix : new String[]{"home", "wind", "temple", "field", "train", "library", "sky"}) {
             Registry.register(Registries.BLOCK, new Identifier("stratacity", "signal_" + suffix),

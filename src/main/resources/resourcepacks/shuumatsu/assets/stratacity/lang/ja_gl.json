@@ -49,5 +49,12 @@
   "message.stratacity.layer_6": "ほうらくきょうとそくりょうじょ",
   "message.stratacity.layer_7": "ひきだしのはかば",
   "message.stratacity.layer_8": "きゅうすいきょう",
-  "message.stratacity.layer_9": "ゆきのとしょかん"
+  "message.stratacity.layer_9": "ゆきのとしょかん",
+  "block.stratacity.rivet_plate": "びょううちこうはん",
+  "block.stratacity.oxide_beam": "あかさびのはり",
+  "block.stratacity.drain_grate": "はいすいごうし",
+  "block.stratacity.caged_lamp": "こうしとう",
+  "block.stratacity.relay_lamp": "つうろうのでんとう",
+  "block.stratacity.dynamo": "てまわしはつでんき",
+  "block.stratacity.chime_plate": "なりいた"
 }

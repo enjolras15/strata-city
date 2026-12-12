@@ -24,6 +24,7 @@ public final class CityAccessCheck {
         SnowmeltCheck.run();
         JourneyCheck.run();
         LayerRoomsCheck.run();
+        RoadsideCheck.run();
         ScriptLanguageCheck.run();
     }
 

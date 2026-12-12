@@ -10,6 +10,7 @@ final class LayerRoomsCheck {
     private final Material[] column = new Material[1600];
     private final long seed;
     private final int centreX, streetZ, top;
+    private boolean roadside;
 
     private LayerRoomsCheck(long seed, int level) {
         this.seed = seed;
@@ -21,7 +22,12 @@ final class LayerRoomsCheck {
 
     static void run() {
         for (long seed : new long[]{7211213509329551183L, -8253866997109304528L, 693291047359495389L}) {
-            for (int level = 1; level <= 9; level++) new LayerRoomsCheck(seed, level).visit(level);
+            for (int level = 1; level <= 9; level++) {
+                var room = new LayerRoomsCheck(seed, level);
+                room.visit(level);
+                room.roadside = true;
+                room.visit(level);
+            }
         }
         for (long seed = 0; seed < 12; seed++) {
             new LayerRoomsCheck(seed, 3).visit(3);
@@ -119,7 +125,8 @@ final class LayerRoomsCheck {
 
     private void sample(int u, int v) {
         Arrays.fill(column, AIR);
-        LayerJourney.column(seed, centreX + u, streetZ - v, column);
+        if (roadside) Roadside.column(seed, centreX + u, streetZ - v, column);
+        else LayerJourney.column(seed, centreX + u, streetZ - v, column);
     }
 
     private void expect(int u, int v, int height, Material expected) {

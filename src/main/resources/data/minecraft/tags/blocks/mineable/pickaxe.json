@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "stratacity:rivet_plate",
+    "stratacity:oxide_beam",
+    "stratacity:drain_grate",
+    "stratacity:caged_lamp",
+    "stratacity:relay_lamp",
+    "stratacity:dynamo",
+    "stratacity:chime_plate"
+  ]
+}

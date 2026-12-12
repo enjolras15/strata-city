@@ -49,5 +49,12 @@
   "message.stratacity.layer_6": "崩落橋と測量所",
   "message.stratacity.layer_7": "引き出しの墓場",
   "message.stratacity.layer_8": "給水橋",
-  "message.stratacity.layer_9": "雪の図書館"
+  "message.stratacity.layer_9": "雪の図書館",
+  "block.stratacity.rivet_plate": "鋲打ち鋼板",
+  "block.stratacity.oxide_beam": "赤錆の梁",
+  "block.stratacity.drain_grate": "排水格子",
+  "block.stratacity.caged_lamp": "格子灯",
+  "block.stratacity.relay_lamp": "通廊の電灯",
+  "block.stratacity.dynamo": "手回し発電機",
+  "block.stratacity.chime_plate": "鳴り板"
 }

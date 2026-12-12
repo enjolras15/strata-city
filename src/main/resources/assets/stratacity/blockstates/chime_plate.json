@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "stratacity:block/chime_plate"
+    },
+    "lit=true": {
+      "model": "stratacity:block/chime_plate_on"
+    }
+  }
+}

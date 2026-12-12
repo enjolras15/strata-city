@@ -1,20 +1,54 @@
-# Strata City 1.6.0 · Nine layers
+# Strata City 1.7.0 · Between the towers
 
-A Fabric world for Minecraft Java Edition **1.20.1**. Begin inside a freight shed on the third level. Past the parked Kettenkrad, the lane opens into a tall railway hall. There are two ways out. Follow the avenue down to running water and the coast, or climb toward the last library in the snow.
+A Fabric world for Minecraft Java Edition **1.20.1**. The shortest road to the next tower runs past an abandoned carriage. The doors at both ends are open. Walk through to the other platform, or drive on to the broken street and cross beside the exposed pipes. Further on, a little brass wheel still lights up a long passage.
 
 ## Create a new city
 
 1. Use a Fabric profile for Minecraft Java Edition **1.20.1**. Development used Fabric Loader **0.16.14** and Java 17. [Official Fabric installer](https://fabricmc.net/use/installer/)
-2. Keep one [Strata City 1.6.0 JAR](dist/strata-city-1.6.0.jar?raw=1) in the profile's `mods` folder. Back up any existing worlds before switching versions.
+2. Keep one [Strata City 1.7.0 JAR](dist/strata-city-1.7.0.jar?raw=1) in the profile's `mods` folder. Back up any existing worlds before switching versions.
 3. Select **Singleplayer → Create New World → World → World Type → Strata City** (**階層都市**). Keep structures enabled for depot chests and legacy memorials. The examples below use seed **271828**.
 
-Older cities retain their saved terrain generator. Start a new city to explore the new levels. The radio trail, its navigation and recording system have been removed. Previously placed 1.5 radios load as metal panels and old receivers as inert scrap. The creative menu and new terrain have no source for either. Earlier builds are on GitHub ([1.0](https://github.com/enjolras15/strata-city/tree/release/v1.0.0), [1.1](https://github.com/enjolras15/strata-city/tree/release/v1.1.0), [1.2–1.4](https://github.com/enjolras15/strata-city/tree/9ec50f2a1ec3fcb70b0256ed61a382efd488c6a4/dist), [1.5](https://github.com/enjolras15/strata-city/tree/1059084785e0cfd71f4c92d60c0de7006e24f1c0/dist)).
+Older cities retain their saved terrain generator, including in unexplored chunks. Start a **new city** for the roadside walks. The radio trail, its navigation and recording system have been removed. Previously placed 1.5 radios load as metal panels and old receivers as inert scrap. The creative menu and new terrain have no source for either. Earlier builds are on GitHub ([1.0](https://github.com/enjolras15/strata-city/tree/release/v1.0.0), [1.1](https://github.com/enjolras15/strata-city/tree/release/v1.1.0), [1.2–1.4](https://github.com/enjolras15/strata-city/tree/9ec50f2a1ec3fcb70b0256ed61a382efd488c6a4/dist), [1.5](https://github.com/enjolras15/strata-city/tree/1059084785e0cfd71f4c92d60c0de7006e24f1c0/dist), [1.6](https://github.com/enjolras15/strata-city/tree/9f78c8eed593969192ccf1ef15a0a0d801b7da22/dist)).
 
 ## Leave the shed
 
 Walk south to the large illuminated **3**. Use a glowing arrow in the pavement to read the local street entrance and the two transfer towers. The gold line gives the way up, the blue one the way down. Arrows along the avenue point toward the ascent. Follow them in reverse to descend. Every connecting tower leads to just one neighboring level. The next crossing is elsewhere.
 
-For **271828**, start at **(384, 433, 70)**. At **Z=128** turn east to **X=512**, then south to the lift at **Z=512**. Use the button at **(524, 433, 515)**. The cage stops inside the foundation at **Y=569**. Use the up button again to reach the fourth street at **Y=593**. Alternatively, turn west at the numbered wall and take the spiral near **(−512, 433, 256)** down to the power station. Travel on foot or board the Kettenkrad. Steer by looking and use forward and back to drive.
+### First trip on seed 271828
+
+Start at **(384, 433, 70)**. Follow the light to **Z 128**, turn east and then turn south at **X 512**. Coordinates below follow this street toward the fourth level. Its pointed enamel plates give directions. Short copper strips across the kerb lead to side paths that rejoin the road.
+
+1. **Z 167** · On the right, walk across the platform into the old carriage. The aisle at X 495 runs through two cars. Come out at Z 209. Leave the Kettenkrad at the kerb if you want to explore on foot.
+2. **Z 280** · Look ahead at the barricade. Stay between the rows of lamps as they turn left, pass the broken edge at X 522 and bend back to X 512. There is enough room to drive through. Steering follows your view.
+3. **Z 398** · Right-click the brass wheel at **(508, 434, 398)**. Eleven lamps light up in sequence, then go dark after a minute. Listen for the clicks. Gaps in the right wall open into an old service bay. A second wheel at Z 466 works from the other end.
+4. **Z 512** · Use the lift button at **(524, 433, 515)**. At Y 569, inside the foundation, press up again for the fourth street at Y 593.
+
+For the lower levels, turn **west** at the large 3 instead. Under the hanging pipes near **(−188, 433, 128)**, try walking down the centre, walking back, then walking along the edge. The brass plates respond to footsteps and taps. Continue to X −512 and turn south to the descending spiral at Z 256.
+
+<details>
+<summary>Optional walks on all nine levels · seed 271828</summary>
+
+Each coordinate is a point you can stand on, given as X, feet Y, Z. The bends, open side and order vary across districts. Both ends of each walk lead back to the same avenue.
+
+| Level | On the way | A moment to try |
+| --- | --- | --- |
+| 1 | 499, 113, 80 | Stand on the iron grating between two falling sheets of water. |
+| 2 | −499, 273, 176 | Tap the bowls beneath the dripping pipes. Each cycles through five pitches. |
+| 3 | 495, 433, 188 | Look back along the carriages from their dark gangway. |
+| 4 | −239, 593, 68 | Follow the washing line to an open room with two seats. |
+| 5 | 525, 760, −188 | Walk up a wide pipe to see the axle behind the rusted wheel. |
+| 6 | −526, 913, −432 | Look through the glass under the crane to find the cage below. |
+| 7 | −17, 1073, 80 | Listen at the pool under a broken ring. |
+| 8 | 242, 1233, 68 | Look east and up at the blades of the extractor. |
+| 9 | 270, 1393, −176 | Cross the glass at night. Compare the lights under the floor with the sky above the rings. |
+
+The change from open views to an enclosed passage takes inspiration from [episode 10](https://girls-last-tour.com/story/?ep=10) of *Girls’ Last Tour*. Rhythms found in everyday objects draw on [episode 5](https://girls-last-tour.com/story/?ep=5). The walks, lamps, musical pavement and their placement are original game designs.
+
+</details>
+
+### Build with the fittings
+
+The seven new blocks are in **Functional Blocks** in Creative and can be salvaged with a pickaxe. Textures are bundled with the mod. For your own lighting circuit place a hand generator, then a gallery lamp four blocks away on the same horizontal line. Add up to ten more lamps, six blocks apart, and optionally a second wheel four blocks beyond the last. Only loaded chunks participate. A missing lamp breaks the sequence. Caged lamps stay on independently.
 
 <details>
 <summary>Street entrances and places to explore on seed 271828</summary>
@@ -44,7 +78,7 @@ On **level eight**, walk south from the tower at X 0, Z 0 toward the tilted roof
 <details>
 <summary>Walking directions and working equipment</summary>
 
-1. **Listen.** At **(0, 1233, 248)**, look east under the roof. Tap the tin, wood and stone receivers to change each pitch through five notes. Sit on either chair. Snow speeds up the rhythm.
+1. **Listen.** At **(0, 1233, 248)**, look east under the roof. Tap the tin, wood and stone bowls to change each pitch through five notes. Sit on either chair. Snow speeds up the rhythm.
 2. **Cross the pipe.** Continue south to **Z=343** and turn west. Stop before the barrier at **X=−68**. The road has fallen away. At **X=−64** walk south to **Z=353**, follow the pipe west to **X=−102**, then turn north to rejoin the road at **Z=343**. Watch your footing.
 3. **Bake.** The three machines on the north side have one, two and three light bars. Use the hopper at **X=−114**, then the kneading bench at **X=−122**. Use the bench again to alternate between a slab and a ring. Start the oven at **X=−130**, wait four seconds for the bell and use it again to take two rations. Anyone can finish the batch.
 4. **Follow the water.** Retrace the pipe and continue east across the junction. The main doors are sealed. At **X=80**, turn south to **Z=352**, pass through the low hatch and turn north at **X=93**.
@@ -61,7 +95,7 @@ The numbers below are **player coordinates**. In any seed, use an illuminated ar
 1. **Find water.** From the terrace near **(0, 1233, 214)** walk north, toward decreasing Z. At **Z=66**, turn east. A weathered pipe still feeds the basin at **(19, 1233, 66)**. Fill a bucket at the rim. Behind the basin, use one of the armchairs to sit by the window and sneak to stand.
 2. **Visit the arrival tower.** Continue north to **X=0, Z=0**. This tower ends on plate eight. Its original doors are sealed. The depot chest at **(5, 1233, 8)** supplies a two-seat Kettenkrad, equipment and rations. Place the vehicle on clear pavement, board it and steer by looking. Use forward and back to drive.
 3. **Take the freight cage down and back.** On the east side of the hall use the down control at **(16, 1233, 3)**, on foot or from the driver's seat. Stop inside the eighth foundation at **Y=1209** and continue down to plate seven at **Y=1073**. The up controls are at **X=12, Z=3**. Both riders and the vehicle travel together.
-4. **Cross the eighth plate.** Back at **Y=1233**, pass the corner of the hall and turn west at **Z=20** to join the avenue at **X=0**. Go south to **Z=128**, east to **X=256**, then north to **Z=−234**. The illuminated chevron on the tower points west to the spiral.
+4. **Cross the eighth plate.** Back at **Y=1233**, pass the corner of the hall and turn west at **Z=20** to join the avenue at **X=0**. Go south to **Z=128**, east to **X=256**, then north to **Z=−234**, following the lamp-lined detour around the missing pavement. The illuminated chevron on the tower points west to the spiral.
 5. **Climb the spiral.** Enter at **(240, 1233, −234)** and turn north. On the third turn, the western straight is broken. Near **(196, 1313, −273)** take the narrow lane out to the west, then rejoin the original road. Five turns lead to the ninth street at **Y=1393**. The north exit just below it enters the foundation at **Y=1369**.
 
 ## The old quarters
@@ -84,4 +118,4 @@ For a dedicated server, install the same JAR on a Fabric server for Minecraft 1.
 
 ## Build from source
 
-Use JDK 17. Run `gradlew.bat build` on Windows or `sh gradlew build` on macOS and Linux. The output is `build/libs/strata-city-1.6.0.jar`. The editable script translations are UTF-8 hiragana in `src/main/resources/resourcepacks/shuumatsu/assets`. Gradle maps the readings to the bundled bitmap font when it packages the JAR.
+Use JDK 17. Run `gradlew.bat build` on Windows or `sh gradlew build` on macOS and Linux. The output is `build/libs/strata-city-1.7.0.jar`. The editable script translations are UTF-8 hiragana in `src/main/resources/resourcepacks/shuumatsu/assets`. Gradle maps the readings to the bundled bitmap font when it packages the JAR.

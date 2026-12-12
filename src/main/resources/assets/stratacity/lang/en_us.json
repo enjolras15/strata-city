@@ -49,5 +49,12 @@
   "message.stratacity.layer_6": "Survey overlook",
   "message.stratacity.layer_7": "Memorial court",
   "message.stratacity.layer_8": "Aqueduct",
-  "message.stratacity.layer_9": "Snowbound library"
+  "message.stratacity.layer_9": "Snowbound library",
+  "block.stratacity.rivet_plate": "Riveted steel",
+  "block.stratacity.oxide_beam": "Rusted girder",
+  "block.stratacity.drain_grate": "Drain grate",
+  "block.stratacity.caged_lamp": "Caged lamp",
+  "block.stratacity.relay_lamp": "Gallery lamp",
+  "block.stratacity.dynamo": "Hand generator",
+  "block.stratacity.chime_plate": "Singing plate"
 }

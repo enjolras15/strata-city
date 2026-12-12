@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "stratacity:block/dynamo"
+    },
+    "lit=true": {
+      "model": "stratacity:block/dynamo_on"
+    }
+  }
+}
