@@ -1,5 +1,40 @@
 # Strata City 1.2.0
 
+## A note on pausing updates
+
+**No one built the world of *Girls’ Last Tour* for the pleasure of those who might one day travel through it.**
+
+Countless people once lived there. Generation after generation built the city. New civilizations grew out of what earlier ones had built, and in time they, too, fell. Two girls just happen to be traveling through what remains.
+
+While they were taking shelter from the rain, the sound of raindrops became music. Nothing the rain fell on had been made for music.
+
+I can ask AI to gather a wealth of material about the series, analyze the city’s structure, and work out a design that holds together. But I can’t make it understand what I imagine Tsukumizu brought to drawing that world — an eye for architecture, a view of civilization, a sense of loneliness, a feeling for beauty, and a fondness for things that serve no purpose.
+
+AI as it exists today still can’t *empathize*.
+
+The more instructions I give it, the more details from the original work will probably find their way into the mod. There’s no guarantee that a deeper understanding of the work will follow.
+
+**I’m putting updates to this mod on hold for a while. I may come back to it someday.**
+
+## 更新休止のお知らせ
+
+**少女終末旅行の世界は、そもそも誰かが旅して楽しむことを想定して造られていない。**
+
+かつて膨大な人間が暮らし、何世代にもわたって都市を建設し、既存の文明を利用して新たな文明が生まれ、それらが滅びた。その結果として残った世界を、たまたま二人が旅している。
+
+雨宿りをしていたら、雨粒の音が音楽になった。そこに最初から音楽を楽しむための仕掛けが用意されていたわけでもない。
+
+私はAIに作品についての情報を大量に集めさせて、構造を分析し、矛盾の少ない設計を考えさせることができます。ただ、つくみず先生があの世界を描くときに持っていたであろう、建築への感性、文明観、寂しさ、美意識、無意味さに対する愛着まで理解させることはできません。
+今現実世界にあるAIはまだ「共感」することができないのです。
+
+指示を重ねるほど、原作に登場する要素の充実度は上がるでしょう。でも、それが作品への理解の深まりと一致する保証はありません。
+
+**このModの更新は、しばらくお休みします。いつかまた、開発を再開するかもしれません。**
+
+---
+
+## About the mod
+
 A world-generation mod for Minecraft Java Edition 1.20.1 using Fabric. Nine layers of hollow foundations rise above a coastline and enormous supporting columns. Look through broken floor edges into rooms, walk inside large pipes, and climb through breaches to reach their upper surfaces. The world seed changes coastlines, district outlines, damage, and equipment placement.
 
 ## Create a new city
